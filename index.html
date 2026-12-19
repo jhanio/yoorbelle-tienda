@@ -153,6 +153,15 @@ details{margin-top:12px;font-size:14px}details summary{cursor:pointer;font-weigh
 .cr-dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.55);transition:all .3s;cursor:pointer}
 .cr-dots i.on{width:26px;background:var(--ocre)}
 @media(hover:none){.cr-btn{display:none}}
+.cr-cta{position:absolute;right:16px;bottom:34px;display:flex;gap:10px;z-index:3}
+.cr-cta .btn{padding:11px 20px;font-size:13px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.cr-cta .wa{background:#25D366;border-color:#25D366;color:#073b1b}
+.cr-cta .go{background:var(--ocre);border-color:var(--ocre)}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:24;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .25s var(--ease),bottom .3s;animation:pulse 2.6s infinite}
+.wa-float:hover{transform:scale(1.1)}.wa-float svg{width:32px;height:32px;fill:#fff}
+body.hasbar .wa-float{bottom:92px}
+@keyframes pulse{0%{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 0 rgba(37,211,102,0)}}
+@media(max-width:600px){.cr-cta{right:8px;bottom:22px;gap:6px}.cr-cta .btn{padding:7px 11px;font-size:11px}.wa-float{width:54px;height:54px}}
 /* ofertas */
 .gofer{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;background:linear-gradient(90deg,var(--cumbe),var(--nar));color:#fff;border-radius:16px;padding:12px 18px;margin-top:22px;font-weight:700}
 .gofer b{font:800 22px var(--head)}.gofer small{font-weight:600;opacity:.95}
@@ -180,7 +189,7 @@ details{margin-top:12px;font-size:14px}details summary{cursor:pointer;font-weigh
 </header>
 
 <main id="top">
-<div class="promo" id="promo" hidden><div class="cr"><div class="cr-track" id="crt"></div><button class="cr-btn cr-prev" id="crp" aria-label="Anterior">‹</button><button class="cr-btn cr-next" id="crn" aria-label="Siguiente">›</button><div class="cr-dots" id="crd"></div></div></div>
+<div class="promo" id="promo" hidden><div class="cr"><div class="cr-track" id="crt"></div><div class="cr-cta"><a class="btn wa" data-q="Hola Yoorbelle, quisiera más información de sus productos.">WhatsApp</a><a class="btn go" href="#tienda">Haz tu pedido</a></div><button class="cr-btn cr-prev" id="crp" aria-label="Anterior">‹</button><button class="cr-btn cr-next" id="crn" aria-label="Siguiente">›</button><div class="cr-dots" id="crd"></div></div></div>
 <div class="hero"><div class="wrap">
 <div>
 <p class="eyebrow">Hecho a mano en el Perú</p>
@@ -242,6 +251,7 @@ details{margin-top:12px;font-size:14px}details summary{cursor:pointer;font-weigh
 <div><p>WhatsApp 933 431 802<br>yoorbelle.peru@gmail.com</p><p><a href="https://www.instagram.com/yoorbelle.aretes_souvenirs/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@yoorbelle.personalizados" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/yoorbelle.peru/" target="_blank" rel="noopener">Facebook</a></p></div>
 </div></footer>
 
+<a class="wa-float" data-q="Hola Yoorbelle, quisiera más información." aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.500 5.800 1.500 6.900 0 12.500-5.600 12.500-12.500S23 3 16 3zm0 22.800c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-4.400 1.200 1.200-4.300-.3-.4a10.300 10.300 0 1 1 9 5.100zm5.600-7.700c-.3-.2-1.800-.9-2.100-1s-.5-.2-.7.200-.8 1-.9 1.100-.3.200-.6 0c-.3-.2-1.300-.5-2.400-1.500-.9-.8-1.500-1.800-1.700-2.100s0-.5.100-.6l.5-.5c.1-.2.200-.3.300-.5s0-.4 0-.5-.7-1.700-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.400 1 2.800 1.200 3 2 3.100 4.900 4.300c.7.300 1.200.5 1.600.6.700.2 1.300.2 1.800.1.500-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400s-.3-.2-.6-.4z"/></svg></a>
 <button id="bar" aria-label="Revisar mi pedido"><span id="bc"></span><span id="bt"></span></button>
 <div id="ov"></div>
 <aside id="drawer" aria-label="Mi pedido" aria-hidden="true">
@@ -249,7 +259,7 @@ details{margin-top:12px;font-size:14px}details summary{cursor:pointer;font-weigh
 <div class="dl" id="dl"></div>
 <div class="df">
 <div class="tot"><span>Total</span><span id="tot">S/ 0.00</span></div>
-<input id="cn" placeholder="Tu nombre (opcional)" autocomplete="name">
+<input id="cn" placeholder="Tu nombre" autocomplete="name"><input id="cp" type="tel" inputmode="tel" placeholder="Tu WhatsApp (ej. 987654321) *" autocomplete="tel" required>
 <textarea id="cx" rows="2" placeholder="Notas: colores, entrega, distrito…"></textarea>
 <button class="btn sel" id="send">Enviar pedido por WhatsApp</button>
 <details><summary>Mis pedidos anteriores</summary><div id="hist"></div></details>
@@ -280,7 +290,7 @@ function chips(){$("#chips").innerHTML=Object.keys(C).map(k=>'<button class="chi
 function totals(){let n=0,t=0;for(const id in cart){const p=get(id);if(p&&!p[9]){n+=cart[id];t+=cart[id]*fin(p)}}return[n,t]}
 function paint(){
 const[n,t]=totals();$("#cnt").textContent=n;$("#tot").textContent=S(t);
-$("#bar").classList.toggle("on",n>0);$("#bc").textContent="Ver mi pedido ("+n+")";$("#bt").textContent=S(t);
+$("#bar").classList.toggle("on",n>0);document.body.classList.toggle("hasbar",n>0);$("#bc").textContent="Ver mi pedido ("+n+")";$("#bt").textContent=S(t);
 const ids=Object.keys(cart).filter(i=>get(i)&&!get(i)[9]);
 $("#dl").innerHTML=ids.length?ids.map(i=>{const p=get(i);return'<div class="row"><b>'+p[1]+'</b><span>'+S(fin(p)*cart[i])+'</span><span class="step"><button data-a="-" data-id="'+i+'" aria-label="Quitar uno">−</button><span>'+cart[i]+'</span><button data-a="+" data-id="'+i+'" aria-label="Agregar uno">+</button></span><button class="rm" data-a="x" data-id="'+i+'">Quitar</button></div>'}).join(""):'<p class="empty">Tu pedido está vacío. Elige tus piezas y aparecerán aquí.</p>';
 $("#send").disabled=!ids.length;
@@ -298,10 +308,10 @@ $("#open").onclick=$("#bar").onclick=()=>open(true);$("#close").onclick=$("#ov")
 document.addEventListener("keydown",e=>{if(e.key=="Escape")open(false)});
 $("#send").onclick=async()=>{
 const items=Object.keys(cart).map(i=>[get(i),cart[i]]).filter(x=>x[0]&&!x[0][9]&&x[1]>0);if(!items.length)return;
-const btn=$("#send");btn.disabled=true;btn.textContent="Registrando pedido…";
+const ph=$("#cp").value.replace(/\D/g,"");if(ph.length<9){$("#cp").focus();$("#cp").style.borderColor="#C8312B";$("#cp").placeholder="Escribe tu número de WhatsApp";return}$("#cp").style.borderColor="";store("yb_contact",{n:$("#cn").value,p:$("#cp").value});const btn=$("#send");btn.disabled=true;btn.textContent="Registrando pedido…";
 const name=$("#cn").value.trim(),note=$("#cx").value.trim();
 let code="YB-"+Date.now().toString(36).toUpperCase(),total=items.reduce((s,x)=>s+fin(x[0])*x[1],0);
-try{const{data,error}=await sb.rpc("create_order",{p_name:name,p_note:note,p_items:items.map(x=>({id:x[0][0],q:x[1]}))});if(error)throw error;code=data.code;total=+data.total}catch(e){console.warn(e)}
+try{const{data,error}=await sb.rpc("create_order",{p_name:name,p_note:note,p_phone:ph,p_items:items.map(x=>({id:x[0][0],q:x[1]}))});if(error)throw error;code=data.code;total=+data.total}catch(e){console.warn(e)}
 const o=load("yb_orders",[]);o.unshift({code,date:new Date().toISOString(),total,items:items.map(x=>({id:x[0][0],n:x[0][1],q:x[1],pr:fin(x[0])}))});store("yb_orders",o.slice(0,50));
 const msg="Hola Yoorbelle, quiero hacer este pedido ("+code+"):\n\n"+items.map(x=>"• "+x[1]+" × "+x[0][1]+" — "+S(fin(x[0])*x[1])+(dinfo(x[0]).pct?" (-"+dinfo(x[0]).pct+"%)":"")).join("\n")+"\n\n*Total: "+S(total)+"*"+(name?"\nNombre: "+name:"")+(note?"\nNotas: "+note:"")+"\n\n¿Me confirman disponibilidad y envío?";
 cart={};store("yb_cart",cart);$("#cx").value="";location.href=wa(msg);
@@ -332,7 +342,7 @@ if(st.whatsapp)WA=st.whatsapp;
 G={pct:+st.g_disc_pct||0,end:st.g_disc_ends||null,label:st.g_disc_label||"Oferta especial"};
 carousel(d.data||[],+st.carousel_seconds||5);
 }catch(e){console.warn(e);$("#grid").innerHTML='<p class="empty">No pudimos cargar los productos. Escríbenos por WhatsApp.</p>';}
-links();chips();gofer();grid();paint();
+const ct=load("yb_contact",{});if(ct.n)$("#cn").value=ct.n;if(ct.p)$("#cp").value=ct.p;links();chips();gofer();grid();paint();
 })();
 </script>
 <script>

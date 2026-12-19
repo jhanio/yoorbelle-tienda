@@ -87,17 +87,27 @@ dialog label{display:block;font-weight:600;margin-top:10px}.g2{display:grid;grid
 </div>
 
 <!-- PEDIDOS -->
-<div id="t-ped" hidden><div class="bar"><select id="os"><option value="">Todos los estados</option><option>nuevo</option><option>confirmado</option><option>entregado</option><option>cancelado</option></select><button id="rel">Actualizar</button><button id="csv">Descargar CSV</button></div><div id="olist"></div></div>
+<div id="t-ped" hidden><div class="bar"><input id="oq" placeholder="Buscar por nombre, WhatsApp o código…"><select id="of"><option value="pend">Sin atender</option><option value="">Todos</option><option value="ok">Atendidos</option></select><select id="os"><option value="">Todos los estados</option><option>nuevo</option><option>cotizado</option><option>confirmado</option><option>entregado</option><option>cancelado</option></select><button class="ok" id="nq">+ Nueva cotización</button><button id="rel">Actualizar</button><button id="csv">CSV</button></div><div id="olist"></div></div>
 
 <!-- AJUSTES -->
 <div id="t-aju" hidden>
 <h3>WhatsApp que recibe los pedidos</h3>
 <div class="bar"><input id="wa" placeholder="51933431802"><button class="p" id="wasave">Guardar</button></div>
+<h3>Número de Yape (aparece en la cotización)</h3>
+<div class="bar"><input id="yp" placeholder="51933431802"><button class="p" id="ypsave">Guardar</button></div>
 <h3>Categorías</h3><div id="clist"></div>
 <div class="row"><input id="cs" placeholder="clave (ej. aretes)" style="width:150px"><input id="cl" placeholder="Nombre visible" style="flex:1"><input id="co" type="number" placeholder="Orden" style="width:90px"><button class="p" id="cadd">Agregar</button></div>
 </div>
 </main>
 
+<dialog id="qd" style="width:min(640px,96vw)"><h3 style="margin:0">Cotización por WhatsApp</h3>
+<div class="g2"><label>Cliente<input id="qn" placeholder="Nombre"></label><label>WhatsApp del cliente<input id="qp" type="tel" placeholder="987654321"></label></div>
+<div id="qi" style="margin-top:10px"></div>
+<div class="ctl"><select id="qadd" style="flex:1;min-width:180px"></select><button id="qaddb" class="sm">+ Agregar producto</button></div>
+<div class="ctl"><label class="inl">Descuento adicional <input id="qd_pct" type="number" min="0" max="90" step="1" value="0" style="width:80px"> %</label><div class="chips"><button type="button" class="qpc" data-v="5">5%</button><button type="button" class="qpc" data-v="10">10%</button><button type="button" class="qpc" data-v="15">15%</button><button type="button" class="qpc" data-v="20">20%</button><button type="button" class="qpc" data-v="0">Sin descuento</button></div></div>
+<div class="kpi" style="margin:12px 0 0;grid-template-columns:repeat(3,1fr)"><div><span>Subtotal</span><b id="qsub" style="font-size:18px"></b></div><div><span>Descuento</span><b id="qdis" style="font-size:18px"></b></div><div><span>Total</span><b id="qtot" style="font-size:18px;color:var(--selva)"></b></div></div>
+<label>Mensaje (puedes editarlo)<textarea id="qtx" rows="9"></textarea></label>
+<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap"><button id="qcancel">Cerrar</button><button id="qcopy">Copiar texto</button><button class="ok" id="qsend">Enviar por WhatsApp</button></div></dialog>
 <dialog id="dlg"><form id="pf">
 <h3 id="dt" style="margin:0"></h3><input type="hidden" name="pid"><input type="hidden" name="purl">
 <label>Nombre<input name="pname" required maxlength="90"></label>
@@ -138,7 +148,7 @@ show("app");await loadAll();tab(localStorage.yt||"res")}
 async function loadAll(){
 const[c,p,s,b]=await Promise.all([sb.from("categories").select("*").order("sort"),sb.from("products").select("*").order("sort").order("created_at"),sb.from("settings").select("*"),sb.from("banners").select("*").order("sort")]);
 cats=c.data||[];prods=p.data||[];banners=b.data||[];set={};(s.data||[]).forEach(r=>set[r.key]=r.value);
-$("#wa").value=set.whatsapp||"";$("#pf").pcat.innerHTML=cats.map(x=>`<option value="${esc(x.slug)}">${esc(x.label)}</option>`).join("");
+$("#wa").value=set.whatsapp||"";$("#yp").value=set.yape||set.whatsapp||"";$("#pf").pcat.innerHTML=cats.map(x=>`<option value="${esc(x.slug)}">${esc(x.label)}</option>`).join("");
 $("#fc").innerHTML='<option value="">Todas las categorías</option>'+cats.map(x=>`<option value="${esc(x.slug)}">${esc(x.label)}</option>`).join("");
 rProd();rPromo();rBan();rCats();rRes();if(!$("#t-ped").hidden)rOrd()}
 function tab(t){localStorage.yt=t;["res","prod","promo","ban","ped","aju"].forEach(k=>$("#t-"+k).hidden=k!=t);$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));if(t=="ped")rOrd()}
@@ -149,11 +159,11 @@ $("#tabs").onclick=e=>{if(e.target.dataset.t)tab(e.target.dataset.t)};
 
 /* ---------- RESUMEN ---------- */
 async function rRes(){
-const{data}=await sb.from("orders").select("code,total,status,items,created_at").order("created_at",{ascending:false}).limit(1000);const o=data||[];
+const{data}=await sb.from("orders").select("code,total,status,items,created_at,attended").order("created_at",{ascending:false}).limit(1000);const o=data||[];
 const ok=o.filter(x=>x.status!="cancelado"),w=Date.now()-7*864e5;
 const sum=a=>a.reduce((s,x)=>s+ +x.total,0);
 const nPromo=prods.filter(p=>pct(p)>0).length;
-$("#kpi").innerHTML=[["Pedidos nuevos",o.filter(x=>x.status=="nuevo").length],["Pedidos totales",ok.length],["Ventas totales",S(sum(ok))],["Ventas últimos 7 días",S(sum(ok.filter(x=>new Date(x.created_at)>w)))],["Productos con descuento",nPromo],["Productos agotados",prods.filter(p=>p.soldout).length],["Productos visibles",prods.filter(p=>p.active).length+" de "+prods.length]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join("");
+$("#kpi").innerHTML=[["Sin atender",o.filter(x=>!x.attended).length],["Pedidos nuevos",o.filter(x=>x.status=="nuevo").length],["Pedidos totales",ok.length],["Ventas totales",S(sum(ok))],["Ventas últimos 7 días",S(sum(ok.filter(x=>new Date(x.created_at)>w)))],["Productos con descuento",nPromo],["Productos agotados",prods.filter(p=>p.soldout).length],["Productos visibles",prods.filter(p=>p.active).length+" de "+prods.length]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join("");
 const m={};ok.forEach(x=>(x.items||[]).forEach(i=>m[i.name]=(m[i.name]||0)+i.q));
 const t=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8);
 $("#top").innerHTML=t.length?t.map(([n,q])=>`<div class="row"><b style="flex:1">${esc(n)}</b><span>${q} uds.</span></div>`).join(""):"<p>Aún no hay ventas registradas.</p>"}
@@ -237,16 +247,58 @@ $("#bnadd").onclick=async()=>{const file=$("#bnfile").files[0];if(!file)return m
 try{const url=await upload(file,1800,"banners/");const{error}=await sb.from("banners").insert({image_url:url,title:$("#bntitle").value.trim(),sort:(banners.reduce((m,b)=>Math.max(m,b.sort),0)+1)});if(error)throw error;$("#bnfile").value=$("#bntitle").value="";msg("Imagen agregada al carrusel");await loadAll()}catch(x){msg(x.message,1)}$("#bnadd").disabled=false};
 
 /* ---------- PEDIDOS ---------- */
-let orders=[];
-async function rOrd(){const{data,error}=await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(300);if(error)return msg(error.message,1);orders=data||[];paintOrd()}
-function paintOrd(){const s=$("#os").value;
-$("#olist").innerHTML=orders.filter(o=>!s||o.status==s).map(o=>`<div class="row ord"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(o.code)}</b><span>${new Date(o.created_at).toLocaleString("es-PE")}</span><b>${S(o.total)}</b></div>${o.customer?`<div>Cliente: ${esc(o.customer)}</div>`:""}<ul>${o.items.map(i=>`<li>${i.q} × ${esc(i.name)} (${S(i.price)}${i.pct>0?` · -${+i.pct}% sobre ${S(i.list)}`:""})</li>`).join("")}</ul>${o.note?`<div>Notas: ${esc(o.note)}</div>`:""}<select data-o="${o.id}" style="width:auto;margin-top:6px">${["nuevo","confirmado","entregado","cancelado"].map(s=>`<option ${s==o.status?"selected":""}>${s}</option>`).join("")}</select></div>`).join("")||"<p>No hay pedidos.</p>"}
-$("#os").onchange=paintOrd;$("#rel").onclick=rOrd;
+let orders=[],Q=null;
+const phn=v=>{let d=String(v||"").replace(/\D/g,"");if(d.length==9)d="51"+d;return d.length>=10&&d.length<=15?d:""};
+const phShow=d=>d?"+"+d.replace(/^(\d{2})(\d{3})(\d{3})(\d*)$/,"$1 $2 $3 $4").trim():"";
+async function rOrd(){const{data,error}=await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(500);if(error)return msg(error.message,1);orders=data||[];paintOrd()}
+function paintOrd(){const s=$("#os").value,f=$("#of").value,q=$("#oq").value.toLowerCase().trim();
+const L=orders.filter(o=>(!s||o.status==s)&&(!f||(f=="pend"?!o.attended:o.attended))&&(!q||[o.code,o.customer,o.phone].join(" ").toLowerCase().includes(q)));
+const pend=orders.filter(o=>!o.attended).length;$$("#tabs button[data-t=ped]").forEach(b=>b.textContent="Pedidos"+(pend?" ("+pend+")":""));
+$("#olist").innerHTML=L.map(o=>`<div class="row ord ${o.attended?"":"new"}" style="${o.attended?"":"border-left:6px solid var(--nar)"}">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><b>${esc(o.code)}</b><span>${new Date(o.created_at).toLocaleString("es-PE")}</span><b>${S(o.total)}${+o.quote_discount>0?` <span class="badge">-${+o.quote_discount}% cotizado</span>`:""}</b></div>
+<div class="ctl" style="margin:6px 0"><span>${o.customer?"👤 "+esc(o.customer):"👤 Sin nombre"}</span>${o.phone?`<a class="b" style="text-decoration:none;background:#25D366;border-color:#25D366;color:#073b1b" href="https://wa.me/${o.phone}" target="_blank" rel="noopener">💬 ${phShow(o.phone)}</a>`:'<span class="badge n">Sin número</span>'}<span class="badge ${o.attended?"g":""}" style="${o.attended?"":"background:var(--nar)"}">${o.attended?"✓ Atendido":"Pendiente"}</span></div>
+<ul>${o.items.map(i=>`<li>${i.q} × ${esc(i.name)} (${S(i.price)}${i.pct>0?` · -${+i.pct}% sobre ${S(i.list)}`:""})</li>`).join("")}</ul>${o.note?`<div>📝 ${esc(o.note)}</div>`:""}
+<div class="ctl"><button class="${o.attended?"":"p"} sm" data-att="${o.id}">${o.attended?"Marcar como pendiente":"Marcar atendido"}</button><button class="ok sm" data-quote="${o.id}">Cotizar por WhatsApp</button><select data-o="${o.id}" style="width:auto">${["nuevo","cotizado","confirmado","entregado","cancelado"].map(s=>`<option ${s==o.status?"selected":""}>${s}</option>`).join("")}</select></div></div>`).join("")||"<p>No hay pedidos con ese filtro.</p>"}
+["os","of"].forEach(i=>$("#"+i).onchange=paintOrd);$("#oq").oninput=paintOrd;$("#rel").onclick=rOrd;
 $("#olist").onchange=async e=>{if(!e.target.dataset.o)return;const{error}=await sb.from("orders").update({status:e.target.value}).eq("id",e.target.dataset.o);msg(error?error.message:"Estado actualizado",!!error);if(!error)orders.find(o=>o.id==e.target.dataset.o).status=e.target.value};
-$("#csv").onclick=()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const rows=[["codigo","fecha","cliente","estado","total","detalle","notas"]].concat(orders.map(o=>[o.code,o.created_at,o.customer,o.status,o.total,o.items.map(i=>i.q+"x "+i.name).join(" | "),o.note]));
+$("#olist").onclick=async e=>{const b=e.target;
+if(b.dataset.att){const o=orders.find(x=>x.id==b.dataset.att),v=!o.attended,row={attended:v,attended_at:v?new Date().toISOString():null};const{error}=await sb.from("orders").update(row).eq("id",o.id);if(error)return msg(error.message,1);Object.assign(o,row);paintOrd();rRes()}
+if(b.dataset.quote)openQ(orders.find(x=>x.id==b.dataset.quote))};
+$("#csv").onclick=()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const rows=[["codigo","fecha","cliente","whatsapp","atendido","estado","total","detalle","notas"]].concat(orders.map(o=>[o.code,o.created_at,o.customer,o.phone,o.attended?"si":"no",o.status,o.total,o.items.map(i=>i.q+"x "+i.name).join(" | "),o.note]));
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}));a.download="pedidos-yoorbelle.csv";a.click()};
 
+/* ---------- COTIZACIÓN ---------- */
+function openQ(o){Q={id:o?o.id:null,code:o?o.code:null,items:o?o.items.map(i=>({id:i.id,name:i.name,q:+i.q,price:+i.price,list:i.list??i.price,pct:i.pct||0})):[],dirty:false};
+$("#qn").value=o?o.customer||"":"";$("#qp").value=o?phShow(o.phone).replace(/^\+51 /,""):"";$("#qd_pct").value=o?+o.quote_discount||0:0;
+$("#qadd").innerHTML='<option value="">Agregar producto…</option>'+prods.filter(p=>!p.soldout).map(p=>`<option value="${p.id}">${esc(p.name)} — ${S(fin(p))}</option>`).join("");
+drawQ();$("#qd").showModal()}
+function calcQ(){const sub=Q.items.reduce((s,i)=>s+i.price*i.q,0),pc=Math.min(90,Math.max(0,+$("#qd_pct").value||0)),dis=Math.round(sub*pc)/100,tot=Math.round((sub-dis)*100)/100;return{sub,pc,dis,tot}}
+function msgQ(){const c=calcQ(),n=$("#qn").value.trim(),yp=set.yape||set.whatsapp||"";
+return`Hola${n?" "+n:""} 👋 Te envío esta cotización:\n\n`+Q.items.map(i=>`• ${i.q} × ${i.name} — ${S(i.price*i.q)}`).join("\n")+`\n\n`+(c.pc?`Subtotal: ${S(c.sub)}\nDescuento (${c.pc}%): -${S(c.dis)}\n`:"")+`*Total: ${S(c.tot)}*\n\n¿Me confirmas si está bien o hacemos algún cambio?\nSi todo va bien con el pedido, me envías la captura de tu pago a mi Yape ${phShow(phn(yp))||yp}. ¡Gracias!`}
+function drawQ(){
+$("#qi").innerHTML=Q.items.map((i,k)=>`<div class="row" style="padding:6px 8px;margin-bottom:6px"><b style="flex:1;min-width:140px">${esc(i.name)}</b><label class="inl">Cant. <input type="number" min="1" max="99" value="${i.q}" data-qq="${k}" style="width:64px"></label><label class="inl">S/ <input type="number" step="0.1" min="0" value="${i.price}" data-qpz="${k}" style="width:84px"></label><button class="del sm" data-qrm="${k}">✕</button></div>`).join("")||"<p>Agrega productos a la cotización.</p>";
+const c=calcQ();$("#qsub").textContent=S(c.sub);$("#qdis").textContent="-"+S(c.dis);$("#qtot").textContent=S(c.tot);if(!Q.dirty)$("#qtx").value=msgQ()}
+$("#qi").oninput=e=>{const t=e.target;if(t.dataset.qq!==undefined)Q.items[+t.dataset.qq].q=Math.max(1,+t.value||1);if(t.dataset.qpz!==undefined)Q.items[+t.dataset.qpz].price=Math.max(0,+t.value||0);const c=calcQ();$("#qsub").textContent=S(c.sub);$("#qdis").textContent="-"+S(c.dis);$("#qtot").textContent=S(c.tot);if(!Q.dirty)$("#qtx").value=msgQ()};
+$("#qi").onclick=e=>{if(e.target.dataset.qrm!==undefined){Q.items.splice(+e.target.dataset.qrm,1);drawQ()}};
+$("#qaddb").onclick=()=>{const p=prods.find(x=>x.id==$("#qadd").value);if(!p)return;const ex=Q.items.find(i=>i.id==p.id);if(ex)ex.q++;else Q.items.push({id:p.id,name:p.name,q:1,price:fin(p),list:+p.price,pct:pct(p)});drawQ()};
+$("#qd_pct").oninput=()=>{const c=calcQ();$("#qsub").textContent=S(c.sub);$("#qdis").textContent="-"+S(c.dis);$("#qtot").textContent=S(c.tot);if(!Q.dirty)$("#qtx").value=msgQ()};
+$$(".qpc").forEach(b=>b.onclick=()=>{$("#qd_pct").value=b.dataset.v;$("#qd_pct").oninput()});
+$("#qn").oninput=()=>{if(!Q.dirty)$("#qtx").value=msgQ()};$("#qtx").oninput=()=>Q.dirty=true;
+$("#qcancel").onclick=()=>$("#qd").close();
+$("#qcopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#qtx").value);msg("Texto copiado")}catch(e){$("#qtx").select();msg("Selecciona y copia el texto",1)}};
+$("#nq").onclick=()=>openQ(null);
+$("#qsend").onclick=async()=>{
+if(!Q.items.length)return msg("Agrega al menos un producto",1);const ph=phn($("#qp").value);if(!ph)return msg("Escribe el WhatsApp del cliente (9 dígitos)",1);
+const c=calcQ(),row={customer:$("#qn").value.trim()||null,phone:ph,items:Q.items.map(i=>({id:i.id,name:i.name,list:i.list,pct:i.pct,price:i.price,q:i.q})),total:c.tot,quote_discount:c.pc,quoted_at:new Date().toISOString(),status:"cotizado",attended:true,attended_at:new Date().toISOString()};
+const url="https://wa.me/"+ph+"?text="+encodeURIComponent($("#qtx").value);
+const w=window.open(url,"_blank","noopener");
+const r=Q.id?await sb.from("orders").update(row).eq("id",Q.id):await sb.from("orders").insert({...row,code:"CT-"+Date.now().toString(36).toUpperCase(),note:null});
+if(r.error)msg("Se abrió WhatsApp, pero no se pudo guardar: "+r.error.message,1);else msg("Cotización enviada y guardada");
+if(!w)msg("Tu navegador bloqueó la ventana: permite ventanas emergentes para este sitio",1);
+$("#qd").close();rOrd();rRes()};
+
 /* ---------- AJUSTES ---------- */
+$("#ypsave").onclick=async()=>{const v=$("#yp").value.replace(/\D/g,"");if(v.length<9)return msg("Escribe el número de Yape",1);if(await up([{key:"yape",value:v}]))msg("Yape actualizado")};
 $("#wasave").onclick=async()=>{const v=$("#wa").value.replace(/\D/g,"");if(v.length<9)return msg("Escribe el número con código de país, ej. 51933431802",1);if(await up([{key:"whatsapp",value:v}]))msg("WhatsApp actualizado")};
 function rCats(){$("#clist").innerHTML=cats.map(c=>`<div class="row"><b style="width:110px">${esc(c.slug)}</b><input value="${esc(c.label)}" data-s="${esc(c.slug)}" style="flex:1"><button class="del" data-x="${esc(c.slug)}">Eliminar</button></div>`).join("")}
 $("#clist").onchange=async e=>{if(!e.target.dataset.s)return;const{error}=await sb.from("categories").update({label:e.target.value.trim()}).eq("slug",e.target.dataset.s);msg(error?error.message:"Categoría actualizada",!!error)};
