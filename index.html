@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yoorbelle Perú | Aretes y souvenirs afroperuanos pintados a mano</title>
 <meta name="description" content="Aretes de madera pintados a mano, imanes, pines y souvenirs que celebran la herencia afrodescendiente de la costa peruana. Arma tu pedido y envíalo por WhatsApp.">
-<meta name="theme-color" content="#14100E">
+<meta property="og:type" content="website"><meta property="og:title" content="Yoorbelle Perú · Cultura Afro Costera"><meta property="og:description" content="Aretes, imanes y souvenirs pintados a mano. Mira la oferta y haz tu pedido por WhatsApp."><meta property="og:image" content="https://yoorbelle-tienda.brevant.workers.dev/img/ban1.jpg"><meta name="theme-color" content="#14100E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -285,7 +285,7 @@ const left=e=>{let s=Math.max(0,Math.floor((new Date(e)-new Date())/1e3)),d=Math
 function pic(p){return p[5]?'<img src="'+p[5]+'" alt="'+p[1]+'" loading="lazy">':'<div class="m m'+p[6]+'" role="img" aria-label="Diseño de '+p[1]+'"></div>'}
 function ctl(id){const q=cart[id]||0;if(get(id)&&get(id)[9])return'<button class="add" disabled>Agotado</button>';return q?'<div class="step"><button data-a="-" data-id="'+id+'" aria-label="Quitar uno">−</button><span>'+q+'</span><button data-a="+" data-id="'+id+'" aria-label="Agregar uno">+</button></div>':'<button class="add" data-a="+" data-id="'+id+'">Agregar</button>'}
 function grid(){$("#grid").innerHTML=P.filter(p=>cat=="all"||p[2]==cat).map(p=>{const d=dinfo(p),sale=d.pct>0,out=p[9];
-return'<article class="card'+(sale?" sale":"")+(out?" out":"")+'"><div class="pic">'+(sale&&!out?'<span class="tag">-'+d.pct+'%</span>':"")+(out?'<span class="soldtag">Agotado</span>':"")+pic(p)+'</div><div class="info"><h3>'+p[1]+'</h3><small>'+p[4]+'</small><div class="buy"><span class="price'+(sale?" now":"")+'">'+(sale?'<span class="old">'+S(p[3])+'</span>':"")+S(fin(p))+(sale&&d.end?'<small class="cd" data-end="'+d.end+'">Termina en '+left(d.end)+'</small>':"")+'</span><span id="c-'+p[0]+'">'+ctl(p[0])+'</span></div></div></article>'}).join("");window.observe&&window.observe()}
+return'<article data-id="'+p[0]+'" class="card'+(sale?" sale":"")+(out?" out":"")+'"><div class="pic">'+(sale&&!out?'<span class="tag">-'+d.pct+'%</span>':"")+(out?'<span class="soldtag">Agotado</span>':"")+pic(p)+'</div><div class="info"><h3>'+p[1]+'</h3><small>'+p[4]+'</small><div class="buy"><span class="price'+(sale?" now":"")+'">'+(sale?'<span class="old">'+S(p[3])+'</span>':"")+S(fin(p))+(sale&&d.end?'<small class="cd" data-end="'+d.end+'">Termina en '+left(d.end)+'</small>':"")+'</span><span id="c-'+p[0]+'">'+ctl(p[0])+'</span></div></div></article>'}).join("");window.observe&&window.observe()}
 function chips(){$("#chips").innerHTML=Object.keys(C).map(k=>'<button class="chip" data-cat="'+k+'" aria-pressed="'+(k==cat)+'">'+C[k]+'</button>').join("")}
 function totals(){let n=0,t=0;for(const id in cart){const p=get(id);if(p&&!p[9]){n+=cart[id];t+=cart[id]*fin(p)}}return[n,t]}
 function paint(){
@@ -343,6 +343,7 @@ G={pct:+st.g_disc_pct||0,end:st.g_disc_ends||null,label:st.g_disc_label||"Oferta
 carousel(d.data||[],+st.carousel_seconds||5);
 }catch(e){console.warn(e);$("#grid").innerHTML='<p class="empty">No pudimos cargar los productos. Escríbenos por WhatsApp.</p>';}
 const ct=load("yb_contact",{});if(ct.n)$("#cn").value=ct.n;if(ct.p)$("#cp").value=ct.p;links();chips();gofer();grid();paint();
+(function(){const id=new URLSearchParams(location.search).get("p");if(!id)return;setTimeout(()=>{const el=document.querySelector('.card[data-id="'+id+'"]');if(!el)return;el.classList.add("in");el.style.opacity=1;el.style.transform="none";el.scrollIntoView({behavior:"smooth",block:"center"});el.style.outline="3px solid #E8A21A";el.style.outlineOffset="4px";setTimeout(()=>el.style.outline="",4000)},600)})();
 })();
 </script>
 <script>

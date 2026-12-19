@@ -35,7 +35,20 @@ dialog label{display:block;font-weight:600;margin-top:10px}.g2{display:grid;grid
 .ord{display:block}.ord ul{margin:6px 0;padding-left:20px}[hidden]{display:none!important}
 .bn{display:grid;grid-template-columns:240px 1fr;gap:14px}.bn img{width:100%;border-radius:8px;aspect-ratio:3/1;object-fit:cover;background:var(--line)}
 .hint{color:var(--mute);font-size:13px;margin:4px 0 0}
-@media(max-width:700px){.bn{grid-template-columns:1fr}}
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.pill{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 13px;font-weight:600;font-size:13px}.pill.on{background:var(--azab);color:var(--ocre)}
+.pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.pipe button{text-align:left;border-radius:14px;padding:14px 16px;border-width:2px;background:#fff}.pipe b{display:block;font-size:26px;line-height:1.1}.pipe span{font-size:13px;color:var(--mute)}.pipe button:after{content:"→";float:right;color:var(--mute)}
+.pipe .p1{border-color:var(--nar)}.pipe .p2{border-color:var(--ocre)}.pipe .p3{border-color:var(--selva)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:8px}.seg button{flex:1;padding:10px;border-radius:12px}.seg button.on{background:var(--azab);color:var(--ocre)}.seg button[data-tipo=vendido].on{background:var(--selva);border-color:var(--selva);color:#fff}
+.lb{display:block;font-weight:600;margin-top:10px}.lb small{font-weight:400;color:var(--mute)}
+.st-nuevo{border-left:6px solid var(--nar)!important}.st-cotizado{border-left:6px solid var(--ocre)!important}.st-vendido{border-left:6px solid var(--selva)!important}.st-cancelado{border-left:6px solid #b9a998!important;opacity:.7}
+.stb{display:flex;gap:4px;flex-wrap:wrap}.stb button{padding:3px 10px;font-size:12px;border-width:1.5px;border-radius:999px}.stb button.on{color:#fff}
+.stb button.on[data-s=nuevo]{background:var(--nar);border-color:var(--nar)}.stb button.on[data-s=cotizado]{background:var(--ocre);border-color:var(--ocre);color:var(--azab)}.stb button.on[data-s=vendido]{background:var(--selva);border-color:var(--selva)}.stb button.on[data-s=cancelado]{background:#8d7f70;border-color:#8d7f70}
+.wab{text-decoration:none;background:#25D366;border:1.5px solid #25D366;color:#073b1b;border-radius:999px;padding:3px 11px;font-weight:700;font-size:13px;display:inline-block}
+.bars{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:6px}.bars div{flex:1;background:var(--selva);border-radius:4px 4px 0 0;min-height:2px;position:relative}.bars div:hover{background:var(--ocre)}
+.axis{display:flex;gap:3px;font-size:10px;color:var(--mute)}.axis span{flex:1;text-align:center;overflow:hidden}
+.hb{height:8px;background:#eadcc9;border-radius:9px;overflow:hidden;margin-top:3px}.hb i{display:block;height:100%;background:var(--selva)}
+@media(max-width:700px){.pipe,.grid2{grid-template-columns:1fr}.bn{grid-template-columns:1fr}}
 </style></head><body>
 <header><b>Yoorbelle · Administrador</b><span><a href="index.html" target="_blank">Ver tienda</a><button id="out" hidden class="sm">Salir</button></span></header>
 <div id="msg" hidden></div>
@@ -47,10 +60,19 @@ dialog label{display:block;font-weight:600;margin-top:10px}.g2{display:grid;grid
 </section>
 
 <main id="app" hidden>
-<div class="tabs" id="tabs"><button data-t="res">Resumen</button><button data-t="prod">Productos</button><button data-t="promo">Promociones</button><button data-t="ban">Banner</button><button data-t="ped">Pedidos</button><button data-t="aju">Ajustes</button></div>
+<div class="tabs" id="tabs"><button data-t="res">📊 Panel</button><button data-t="ped">🧾 Ventas</button><button data-t="cli">👥 Clientes</button><button data-t="ofe">📣 Ofertas</button><button data-t="prod">Productos</button><button data-t="promo">Promociones</button><button data-t="ban">Banner</button><button data-t="aju">Ajustes</button></div>
 
-<!-- RESUMEN -->
-<div id="t-res" hidden><div class="kpi" id="kpi"></div><h3>Más vendidos</h3><div id="top"></div></div>
+
+<!-- PANEL -->
+<div id="t-res" hidden>
+<div class="bar"><b>Periodo:</b><div class="pills" id="rper"></div></div>
+<div class="pipe" id="pipe"></div>
+<div class="kpi" id="kpi"></div>
+<div class="grid2"><div class="card"><div class="in"><h3 style="margin:8px 0">⚠️ Requiere tu atención</h3><div id="attn"></div></div></div>
+<div class="card"><div class="in"><h3 style="margin:8px 0">Ventas por <span id="cht">día</span></h3><div id="chart"></div></div></div></div>
+<div class="grid2"><div class="card"><div class="in"><h3 style="margin:8px 0">🏆 Más vendidos</h3><div id="top"></div></div></div>
+<div class="card"><div class="in"><h3 style="margin:8px 0">Mejores clientes</h3><div id="topc"></div><h3 style="margin:14px 0 8px">Canal y forma de pago</h3><div id="chan"></div></div></div></div>
+</div>
 
 <!-- PRODUCTOS -->
 <div id="t-prod" hidden>
@@ -86,8 +108,36 @@ dialog label{display:block;font-weight:600;margin-top:10px}.g2{display:grid;grid
 <div id="blist"></div>
 </div>
 
-<!-- PEDIDOS -->
-<div id="t-ped" hidden><div class="bar"><input id="oq" placeholder="Buscar por nombre, WhatsApp o código…"><select id="of"><option value="pend">Sin atender</option><option value="">Todos</option><option value="ok">Atendidos</option></select><select id="os"><option value="">Todos los estados</option><option>nuevo</option><option>cotizado</option><option>confirmado</option><option>entregado</option><option>cancelado</option></select><button class="ok" id="nq">+ Nueva cotización</button><button id="rel">Actualizar</button><button id="csv">CSV</button></div><div id="olist"></div></div>
+<!-- VENTAS -->
+<div id="t-ped" hidden>
+<div class="bar"><b>Periodo:</b><div class="pills" id="vper"></div></div>
+<div class="bar"><div class="pills" id="vst"></div></div>
+<div class="bar"><input id="oq" placeholder="Buscar por nombre, WhatsApp o código…"><select id="och"><option value="">Todos los canales</option><option value="presencial">Presencial</option><option value="whatsapp">WhatsApp</option><option value="web">Tienda web</option></select><button class="ok" id="nq">+ Nueva venta / cotización</button><button id="csv">Descargar Excel (CSV)</button></div>
+<p class="hint" id="vsum" style="margin:0 0 10px;font-size:14px"></p>
+<div id="olist"></div></div>
+
+<!-- CLIENTES -->
+<div id="t-cli" hidden>
+<div class="bar"><input id="cq" placeholder="Buscar cliente por nombre o WhatsApp…"><select id="cseg"><option value="">Todos</option><option value="comp">Ya compraron</option><option value="preg">Solo preguntaron / cotizaron</option><option value="inact">Inactivos (+30 días)</option><option value="opt">No quieren ofertas</option></select><button class="ok" id="ncl">+ Nuevo cliente</button></div>
+<p class="hint" id="csum" style="margin:0 0 10px;font-size:14px"></p>
+<div id="clients"></div></div>
+
+<!-- OFERTAS -->
+<div id="t-ofe" hidden>
+<details class="card" open><summary>✍️ 1. Crea tu oferta</summary><div class="in">
+<label class="lb">Nombre interno<input id="ot" placeholder="Ej. Oferta Navidad 2x1"></label>
+<label class="lb">Texto del mensaje <small>(usa {nombre} para personalizar)</small><textarea id="ob" rows="5">Hola {nombre} 👋 Esta semana en Yoorbelle tenemos una oferta especial para ti. ¡Aprovecha antes de que termine!</textarea></label>
+<div class="g2"><label class="lb">Imagen (opcional)<input id="oimg" type="file" accept="image/*"></label><label class="lb">Enlace al que lleva<select id="olk"><option value="tienda">La tienda virtual</option><option value="producto">Un producto específico</option><option value="pers">Personalizados</option><option value="custom">Otro enlace</option><option value="none">Sin enlace</option></select></label></div>
+<div class="ctl"><select id="oprod" hidden style="flex:1"></select><input id="ourl" hidden placeholder="https://…" style="flex:1"><img id="oprev" alt="" hidden style="max-height:90px;border-radius:8px"></div>
+<label class="lb">Así lo verá el cliente<textarea id="opv" rows="7" readonly style="background:#f6efe3"></textarea></label>
+<div class="ctl"><button class="p" id="osave">Guardar oferta</button><button id="onew">Nueva oferta en blanco</button></div>
+</div></details>
+<details class="card" open><summary>📲 2. Elige a quién enviar <span class="badge n" id="ocnt"></span></summary><div class="in">
+<div class="bar" style="margin-top:10px"><select id="oseg" style="max-width:260px"><option value="">Todos mis clientes</option><option value="comp">Ya compraron</option><option value="preg">Solo preguntaron / cotizaron</option><option value="inact">Inactivos (+30 días)</option></select><input id="orq" placeholder="Buscar…"><button class="ok" id="onext">Enviar al siguiente ▶</button></div>
+<p class="hint">Se abre WhatsApp con el mensaje ya escrito para cada cliente; tú solo pulsas enviar. Quienes marcaste "No quiero ofertas" no aparecen.</p>
+<div id="orcp"></div></div></details>
+<details class="card"><summary>🗂️ Ofertas guardadas</summary><div class="in" id="ocamps"></div></details>
+</div>
 
 <!-- AJUSTES -->
 <div id="t-aju" hidden>
@@ -100,14 +150,20 @@ dialog label{display:block;font-weight:600;margin-top:10px}.g2{display:grid;grid
 </div>
 </main>
 
-<dialog id="qd" style="width:min(640px,96vw)"><h3 style="margin:0">Cotización por WhatsApp</h3>
-<div class="g2"><label>Cliente<input id="qn" placeholder="Nombre"></label><label>WhatsApp del cliente<input id="qp" type="tel" placeholder="987654321"></label></div>
+<dialog id="qd" style="width:min(680px,96vw)"><h3 style="margin:0">Registrar venta o cotización</h3>
+<div class="seg" style="margin:10px 0"><button type="button" data-tipo="cotizado" id="tp1">📝 Cotización <small>(solo preguntó)</small></button><button type="button" data-tipo="vendido" id="tp2">✅ Vendido</button></div>
+<div class="g2"><label>WhatsApp del cliente<input id="qp" type="tel" list="cdl" placeholder="987654321"></label><label>Nombre<input id="qn" placeholder="Nombre del cliente"></label></div>
+<datalist id="cdl"></datalist>
+<div class="g2"><label>¿Dónde fue?<select id="qch"><option value="presencial">Presencial</option><option value="whatsapp">WhatsApp</option><option value="web">Tienda web</option></select></label><label id="qpmw">Forma de pago<select id="qpm"><option value="yape">Yape</option><option value="plin">Plin</option><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option><option value="tarjeta">Tarjeta</option></select></label></div>
 <div id="qi" style="margin-top:10px"></div>
 <div class="ctl"><select id="qadd" style="flex:1;min-width:180px"></select><button id="qaddb" class="sm">+ Agregar producto</button></div>
-<div class="ctl"><label class="inl">Descuento adicional <input id="qd_pct" type="number" min="0" max="90" step="1" value="0" style="width:80px"> %</label><div class="chips"><button type="button" class="qpc" data-v="5">5%</button><button type="button" class="qpc" data-v="10">10%</button><button type="button" class="qpc" data-v="15">15%</button><button type="button" class="qpc" data-v="20">20%</button><button type="button" class="qpc" data-v="0">Sin descuento</button></div></div>
+<div class="ctl"><label class="inl">Descuento <input id="qd_pct" type="number" min="0" max="90" step="1" value="0" style="width:80px"> %</label><div class="chips"><button type="button" class="qpc" data-v="5">5%</button><button type="button" class="qpc" data-v="10">10%</button><button type="button" class="qpc" data-v="15">15%</button><button type="button" class="qpc" data-v="20">20%</button><button type="button" class="qpc" data-v="0">Sin descuento</button></div></div>
 <div class="kpi" style="margin:12px 0 0;grid-template-columns:repeat(3,1fr)"><div><span>Subtotal</span><b id="qsub" style="font-size:18px"></b></div><div><span>Descuento</span><b id="qdis" style="font-size:18px"></b></div><div><span>Total</span><b id="qtot" style="font-size:18px;color:var(--selva)"></b></div></div>
-<label>Mensaje (puedes editarlo)<textarea id="qtx" rows="9"></textarea></label>
-<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap"><button id="qcancel">Cerrar</button><button id="qcopy">Copiar texto</button><button class="ok" id="qsend">Enviar por WhatsApp</button></div></dialog>
+<label>Mensaje para el cliente <small>(puedes editarlo)</small><textarea id="qtx" rows="8"></textarea></label>
+<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap"><button id="qcancel">Cerrar</button><button id="qcopy">Copiar texto</button><button id="qsave">Solo guardar</button><button class="ok" id="qsend">Guardar y enviar por WhatsApp</button></div></dialog>
+<dialog id="cd"><h3 style="margin:0" id="cdt">Cliente</h3><input type="hidden" id="cid">
+<label>WhatsApp<input id="cph" type="tel" placeholder="987654321"></label><label>Nombre<input id="cnm"></label><label>Nota (qué le interesa, cumpleaños…)<textarea id="cnt" rows="3"></textarea></label>
+<div style="display:flex;gap:10px;justify-content:space-between;margin-top:16px"><button class="del" id="cdel">Eliminar</button><span style="display:flex;gap:10px"><button id="ccancel">Cancelar</button><button class="p" id="csave">Guardar</button></span></div></dialog>
 <dialog id="dlg"><form id="pf">
 <h3 id="dt" style="margin:0"></h3><input type="hidden" name="pid"><input type="hidden" name="purl">
 <label>Nombre<input name="pname" required maxlength="90"></label>
@@ -115,6 +171,7 @@ dialog label{display:block;font-weight:600;margin-top:10px}.g2{display:grid;grid
 <label>Detalle (ej. Colgante, par)<input name="pdetail" maxlength="80"></label>
 <label>Foto<input name="pphoto" type="file" accept="image/*"></label><img id="prev" alt="" hidden>
 <label style="font-weight:400"><input name="prm" type="checkbox" style="width:auto"> Quitar la foto actual</label>
+<label>Costo de producción (S/, opcional — para calcular tu utilidad)<input name="pcost" type="number" step="0.1" min="0"></label>
 <div class="g2"><label>Orden<input name="psort" type="number" value="0"></label><label>Patrón si no hay foto<select name="pmotif"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
 <label style="font-weight:400"><input name="pactive" type="checkbox" checked style="width:auto"> Visible en la tienda</label>
 <label style="font-weight:400"><input name="psold" type="checkbox" style="width:auto"> Agotado</label>
@@ -123,186 +180,4 @@ dialog label{display:block;font-weight:600;margin-top:10px}.g2{display:grid;grid
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
-<script>
-const sb=supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],S=n=>"S/ "+(+n).toFixed(2);
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let cats=[],prods=[],banners=[],set={},sel=new Set();
-const msg=(t,bad)=>{const m=$("#msg");m.textContent=t;m.style.background=bad?"#C8312B":"#2E8B3A";m.hidden=false;clearTimeout(msg.t);msg.t=setTimeout(()=>m.hidden=true,3200)};
-const show=v=>{$("#login").hidden=v!="login";$("#app").hidden=v!="app";$("#out").hidden=v!="app"};
-const label=c=>(cats.find(x=>x.slug==c)||{}).label||c;
-const loc=d=>{if(!d)return"";d=new Date(d);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
-const iso=v=>v?new Date(v).toISOString():null;
-const fmt=d=>d?new Date(d).toLocaleString("es-PE",{dateStyle:"short",timeStyle:"short"}):"";
-const gAct=()=>+set.g_disc_pct>0&&(!set.g_disc_ends||new Date(set.g_disc_ends)>new Date());
-const iAct=p=>+p.discount_pct>0&&(!p.discount_ends||new Date(p.discount_ends)>new Date());
-const pct=p=>Math.max(iAct(p)?+p.discount_pct:0,gAct()?+set.g_disc_pct:0);
-const fin=p=>Math.round(p.price*(1-pct(p)/100)*100)/100;
-const priceHtml=p=>pct(p)?`<span class="old">${S(p.price)}</span> <span class="now">${S(fin(p))}</span> <span class="badge">-${+pct(p)}%</span>`:`<b>${S(p.price)}</b>`;
-const up=async(rows)=>{const{error}=await sb.from("settings").upsert(rows);if(error){msg(error.message,1);return false}Object.assign(set,...rows.map(r=>({[r.key]:r.value})));return true};
-
-async function boot(){
-const{data:{session}}=await sb.auth.getSession();if(!session)return show("login");
-const{data:a}=await sb.from("admins").select("user_id").maybeSingle();
-if(!a){await sb.auth.signOut();$("#lerr").textContent="Esta cuenta no tiene permisos de administrador.";return show("login")}
-show("app");await loadAll();tab(localStorage.yt||"res")}
-async function loadAll(){
-const[c,p,s,b]=await Promise.all([sb.from("categories").select("*").order("sort"),sb.from("products").select("*").order("sort").order("created_at"),sb.from("settings").select("*"),sb.from("banners").select("*").order("sort")]);
-cats=c.data||[];prods=p.data||[];banners=b.data||[];set={};(s.data||[]).forEach(r=>set[r.key]=r.value);
-$("#wa").value=set.whatsapp||"";$("#yp").value=set.yape||set.whatsapp||"";$("#pf").pcat.innerHTML=cats.map(x=>`<option value="${esc(x.slug)}">${esc(x.label)}</option>`).join("");
-$("#fc").innerHTML='<option value="">Todas las categorías</option>'+cats.map(x=>`<option value="${esc(x.slug)}">${esc(x.label)}</option>`).join("");
-rProd();rPromo();rBan();rCats();rRes();if(!$("#t-ped").hidden)rOrd()}
-function tab(t){localStorage.yt=t;["res","prod","promo","ban","ped","aju"].forEach(k=>$("#t-"+k).hidden=k!=t);$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));if(t=="ped")rOrd()}
-$("#go").onclick=async()=>{$("#lerr").textContent="";const{error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});if(error)$("#lerr").textContent="Correo o contraseña incorrectos.";else boot()};
-$("#pw").onkeydown=e=>{if(e.key=="Enter")$("#go").click()};
-$("#out").onclick=async()=>{await sb.auth.signOut();show("login")};
-$("#tabs").onclick=e=>{if(e.target.dataset.t)tab(e.target.dataset.t)};
-
-/* ---------- RESUMEN ---------- */
-async function rRes(){
-const{data}=await sb.from("orders").select("code,total,status,items,created_at,attended").order("created_at",{ascending:false}).limit(1000);const o=data||[];
-const ok=o.filter(x=>x.status!="cancelado"),w=Date.now()-7*864e5;
-const sum=a=>a.reduce((s,x)=>s+ +x.total,0);
-const nPromo=prods.filter(p=>pct(p)>0).length;
-$("#kpi").innerHTML=[["Sin atender",o.filter(x=>!x.attended).length],["Pedidos nuevos",o.filter(x=>x.status=="nuevo").length],["Pedidos totales",ok.length],["Ventas totales",S(sum(ok))],["Ventas últimos 7 días",S(sum(ok.filter(x=>new Date(x.created_at)>w)))],["Productos con descuento",nPromo],["Productos agotados",prods.filter(p=>p.soldout).length],["Productos visibles",prods.filter(p=>p.active).length+" de "+prods.length]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join("");
-const m={};ok.forEach(x=>(x.items||[]).forEach(i=>m[i.name]=(m[i.name]||0)+i.q));
-const t=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8);
-$("#top").innerHTML=t.length?t.map(([n,q])=>`<div class="row"><b style="flex:1">${esc(n)}</b><span>${q} uds.</span></div>`).join(""):"<p>Aún no hay ventas registradas.</p>"}
-
-/* ---------- PRODUCTOS ---------- */
-function vis(){const q=$("#q").value.toLowerCase(),c=$("#fc").value,f=$("#fs").value;
-return prods.filter(p=>p.name.toLowerCase().includes(q)&&(!c||p.category==c)&&(!f||(f=="desc"&&pct(p)>0)||(f=="agot"&&p.soldout)||(f=="oculto"&&!p.active)||(f=="sinfoto"&&!p.image_url)))}
-function rProd(){const v=vis();
-$("#plist").innerHTML=v.map(p=>`<div class="row ${p.active?"":"off"} ${sel.has(p.id)?"sel":""}"><input type="checkbox" class="sl" data-id="${p.id}" ${sel.has(p.id)?"checked":""} style="width:auto"><div class="th">${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:""}</div><div class="nm"><b>${esc(p.name)}</b> ${p.soldout?'<span class="badge n">Agotado</span>':""}<small>${esc(label(p.category))} · ${priceHtml(p)}</small></div><label>S/ <input class="pr" type="number" step="0.1" min="0" value="${p.price}" data-id="${p.id}"></label><label><input type="checkbox" class="ac" data-id="${p.id}" ${p.active?"checked":""}> Visible</label><button data-e="${p.id}">Editar</button></div>`).join("")||"<p>No hay productos con ese filtro.</p>";
-$("#selc").textContent=sel.size+" seleccionados"}
-["q","fc","fs"].forEach(i=>$("#"+i).oninput=rProd);
-$("#selall").onchange=e=>{vis().forEach(p=>e.target.checked?sel.add(p.id):sel.delete(p.id));rProd()};
-$("#plist").onchange=async e=>{const t=e.target,id=t.dataset.id;if(!id)return;
-if(t.classList.contains("sl")){t.checked?sel.add(id):sel.delete(id);rProd();return}
-const row=t.classList.contains("pr")?{price:+t.value}:{active:t.checked};
-const{error}=await sb.from("products").update(row).eq("id",id);if(error)return msg(error.message,1);msg("Guardado");Object.assign(prods.find(p=>p.id==id),row);rProd();rPromo()};
-$("#plist").onclick=e=>{const b=e.target;if(b.dataset.e)edit(prods.find(p=>p.id==b.dataset.e))};
-$("#bulk").onclick=async e=>{const a=e.target.dataset.bulk;if(!a)return;const ids=[...sel];if(!ids.length)return msg("Selecciona productos primero",1);
-if(a=="del"){if(!confirm("¿Eliminar "+ids.length+" productos? No se puede deshacer."))return;const{error}=await sb.from("products").delete().in("id",ids);if(error)return msg(error.message,1);sel.clear();msg("Eliminados");return loadAll()}
-if(a=="up"||a=="down"){const k=+$("#bpct").value;if(!(k>0&&k<=90))return msg("Escribe un porcentaje entre 1 y 90",1);const f=a=="up"?1+k/100:1-k/100;
-if(!confirm((a=="up"?"Subir ":"Bajar ")+"el precio de lista de "+ids.length+" productos un "+k+"%?"))return;
-for(const id of ids){const p=prods.find(x=>x.id==id),n=Math.max(0.5,Math.round(p.price*f*2)/2);const{error}=await sb.from("products").update({price:n}).eq("id",id);if(error)return msg(error.message,1)}
-msg("Precios actualizados");return loadAll()}
-const row={soldout:{soldout:true},avail:{soldout:false},hide:{active:false},show:{active:true}}[a];
-const{error}=await sb.from("products").update(row).in("id",ids);if(error)return msg(error.message,1);msg("Listo");loadAll()};
-const f=$("#pf");
-function edit(p){p=p||{};f.reset();f.pid.value=p.id||"";f.purl.value=p.image_url||"";$("#dt").textContent=p.id?"Editar producto":"Nuevo producto";
-f.pname.value=p.name||"";if(p.category)f.pcat.value=p.category;f.pprice.value=p.price??"";f.pdetail.value=p.detail||"";f.psort.value=p.sort??(prods.length+1);f.pmotif.value=p.motif||0;f.pactive.checked=p.active!==false;f.psold.checked=!!p.soldout;
-$("#prev").hidden=!p.image_url;$("#prev").src=p.image_url||"";$("#dlg").showModal()}
-$("#new").onclick=()=>edit();$("#cancel").onclick=()=>$("#dlg").close();
-f.pphoto.onchange=()=>{const x=f.pphoto.files[0];if(x){$("#prev").src=URL.createObjectURL(x);$("#prev").hidden=false}};
-async function shrink(file,max=900,q=.82){const b=await createImageBitmap(file),k=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,"image/jpeg",q))}
-async function upload(file,max,folder=""){const path=folder+crypto.randomUUID()+".jpg",r=await sb.storage.from("productos").upload(path,await shrink(file,max),{contentType:"image/jpeg"});if(r.error)throw r.error;return sb.storage.from("productos").getPublicUrl(path).data.publicUrl}
-f.onsubmit=async e=>{e.preventDefault();$("#save").disabled=true;
-try{let url=f.prm.checked?"":f.purl.value;const file=f.pphoto.files[0];if(file)url=await upload(file,900);
-const row={name:f.pname.value.trim(),category:f.pcat.value,price:+f.pprice.value,detail:f.pdetail.value.trim(),image_url:url||null,motif:+f.pmotif.value,active:f.pactive.checked,soldout:f.psold.checked,sort:+f.psort.value||0};
-const r=f.pid.value?await sb.from("products").update(row).eq("id",f.pid.value):await sb.from("products").insert(row);
-if(r.error)throw r.error;$("#dlg").close();msg("Producto guardado");await loadAll()}catch(x){msg(x.message,1)}$("#save").disabled=false};
-
-/* ---------- PROMOCIONES ---------- */
-const CH=[["24 h",24],["3 días",72],["7 días",168],["Fin de mes",-1],["Sin fin",0]];
-const chipsHtml=()=>CH.map(([t,h])=>`<button type="button" data-chip="${h}">${t}</button>`).join("");
-function chipEnd(h){if(h==0)return"";const d=h<0?new Date(new Date().getFullYear(),new Date().getMonth()+1,1,0,0):new Date(Date.now()+h*36e5);if(h<0)d.setMinutes(-1);return loc(d)}
-function rPromo(){
-$("#gpct").value=set.g_disc_pct&&+set.g_disc_pct?set.g_disc_pct:"";$("#glabel").value=set.g_disc_label||"";$("#gend").value=loc(set.g_disc_ends);
-$("#gstat").innerHTML=gAct()?`<span class="badge g">ACTIVO -${+set.g_disc_pct}%${set.g_disc_ends?" hasta "+fmt(set.g_disc_ends):""}</span>`:'<span class="badge n">Sin descuento global</span>';
-$$("[data-chips]").forEach(c=>c.innerHTML=chipsHtml());
-$("#pgroups").innerHTML=cats.map(c=>{const ps=prods.filter(p=>p.category==c.slug),n=ps.filter(iAct).length;
-return`<details class="card" data-cat="${esc(c.slug)}"><summary>${esc(c.label)} <small style="color:var(--mute);font-weight:400">${ps.length} productos</small> ${n?`<span class="badge">${n} con descuento</span>`:""}</summary><div class="in">
-<div class="ctl" data-scope="cat"><b>Toda la categoría:</b><input type="number" min="1" max="90" placeholder="%" data-f="pct"><input type="datetime-local" data-f="end"><div class="chips">${chipsHtml()}</div><button class="ok sm" data-act="cat-apply" data-c="${esc(c.slug)}">Aplicar</button><button class="del sm" data-act="cat-clear" data-c="${esc(c.slug)}">Quitar</button></div>
-${ps.map(p=>`<div class="row" style="margin-top:8px"><div class="th">${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:""}</div><div class="nm"><b>${esc(p.name)}</b><small>${priceHtml(p)}${iAct(p)&&p.discount_ends?" · termina "+fmt(p.discount_ends):""}</small></div>
-<div class="ctl" data-scope="p" style="margin:0"><input type="number" min="1" max="90" placeholder="%" data-f="pct" value="${iAct(p)?+p.discount_pct:""}"><input type="datetime-local" data-f="end" value="${iAct(p)?loc(p.discount_ends):""}"><div class="chips">${chipsHtml()}</div><button class="ok sm" data-act="p-apply" data-id="${p.id}">Aplicar</button><button class="del sm" data-act="p-clear" data-id="${p.id}">Quitar</button></div></div>`).join("")}
-</div></details>`}).join("")}
-const openCats=()=>$$("#pgroups details[open]").map(d=>d.dataset.cat);
-async function after(t){const o=openCats();await loadAll();$$("#pgroups details").forEach(d=>d.open=o.includes(d.dataset.cat));msg(t)}
-$("#t-promo").onclick=async e=>{const b=e.target;
-if(b.dataset.chip!==undefined){const i=b.closest(".ctl").querySelector("input[type=datetime-local]");i.value=chipEnd(+b.dataset.chip);return}
-const a=b.dataset.act;if(!a)return;const ctl=b.closest(".ctl"),P=ctl.querySelector("[data-f=pct]")||$("#gpct"),E=ctl.querySelector("[data-f=end]")||$("#gend"),k=+P.value,end=iso(E.value);
-const chk=()=>{if(!(k>0&&k<=90)){msg("Escribe un descuento entre 1 y 90 %",1);return false}if(end&&new Date(end)<=new Date()){msg("La fecha de fin ya pasó",1);return false}return true};
-if(a=="g-apply"){if(!chk())return;if(await up([{key:"g_disc_pct",value:String(k)},{key:"g_disc_ends",value:end||""},{key:"g_disc_label",value:$("#glabel").value.trim()||"Oferta especial"}]))after("Descuento global activado")}
-if(a=="g-clear"){if(await up([{key:"g_disc_pct",value:"0"},{key:"g_disc_ends",value:""}]))after("Descuento global quitado")}
-if(a=="cat-apply"){if(!chk())return;const{error}=await sb.from("products").update({discount_pct:k,discount_ends:end}).eq("category",b.dataset.c);if(error)return msg(error.message,1);after("Descuento aplicado a la categoría")}
-if(a=="cat-clear"){const{error}=await sb.from("products").update({discount_pct:0,discount_ends:null}).eq("category",b.dataset.c);if(error)return msg(error.message,1);after("Descuentos quitados de la categoría")}
-if(a=="p-apply"){if(!chk())return;const{error}=await sb.from("products").update({discount_pct:k,discount_ends:end}).eq("id",b.dataset.id);if(error)return msg(error.message,1);after("Descuento aplicado")}
-if(a=="p-clear"){const{error}=await sb.from("products").update({discount_pct:0,discount_ends:null}).eq("id",b.dataset.id);if(error)return msg(error.message,1);after("Descuento quitado")}};
-
-/* ---------- BANNER ---------- */
-function rBan(){const s=+set.carousel_seconds||5;$("#cspd").value=s;$("#cspdv").textContent=s+" s";
-$("#blist").innerHTML=banners.map((b,i)=>`<div class="card"><div class="in bn" data-b="${b.id}" style="border:0"><img src="${esc(b.image_url)}" alt="">
-<div><div class="ctl" style="margin-top:0"><input data-bf="title" value="${esc(b.title||"")}" placeholder="Título" style="flex:1;min-width:160px"><select data-bf="link" style="width:auto">${[["#tienda","Lleva a la tienda"],["#personalizados","Lleva a Personalizados"],["#historia","Lleva a Historia"],["#talleres","Lleva a Talleres"]].map(([v,t])=>`<option value="${v}" ${b.link==v?"selected":""}>${t}</option>`).join("")}</select></div>
-<div class="ctl"><label class="inl"><input type="checkbox" data-bf="active" ${b.active?"checked":""}> Visible</label><label class="inl">Orden <input type="number" data-bf="sort" value="${b.sort}" style="width:70px"></label></div>
-<div class="ctl"><label class="inl">Desde <input type="datetime-local" data-bf="starts_at" value="${loc(b.starts_at)}"></label><label class="inl">Hasta <input type="datetime-local" data-bf="ends_at" value="${loc(b.ends_at)}"></label></div>
-<div class="ctl"><button class="del sm" data-bdel="${b.id}">Eliminar imagen</button></div></div></div></div>`).join("")||"<p>Aún no hay imágenes en el carrusel.</p>"}
-$("#cspd").oninput=e=>$("#cspdv").textContent=e.target.value+" s";
-$("#cspdsave").onclick=async()=>{if(await up([{key:"carousel_seconds",value:$("#cspd").value}]))msg("Velocidad guardada")};
-$("#blist").onchange=async e=>{const t=e.target,f=t.dataset.bf,id=t.closest("[data-b]")?.dataset.b;if(!f)return;
-let v=t.type=="checkbox"?t.checked:t.type=="number"?+t.value:t.type=="datetime-local"?iso(t.value):t.value;
-const{error}=await sb.from("banners").update({[f]:v}).eq("id",id);msg(error?error.message:"Guardado",!!error);if(!error)Object.assign(banners.find(b=>b.id==id),{[f]:v})};
-$("#blist").onclick=async e=>{const id=e.target.dataset.bdel;if(!id||!confirm("¿Eliminar esta imagen del carrusel?"))return;const{error}=await sb.from("banners").delete().eq("id",id);if(error)return msg(error.message,1);msg("Eliminada");loadAll()};
-$("#bnadd").onclick=async()=>{const file=$("#bnfile").files[0];if(!file)return msg("Elige una imagen",1);$("#bnadd").disabled=true;
-try{const url=await upload(file,1800,"banners/");const{error}=await sb.from("banners").insert({image_url:url,title:$("#bntitle").value.trim(),sort:(banners.reduce((m,b)=>Math.max(m,b.sort),0)+1)});if(error)throw error;$("#bnfile").value=$("#bntitle").value="";msg("Imagen agregada al carrusel");await loadAll()}catch(x){msg(x.message,1)}$("#bnadd").disabled=false};
-
-/* ---------- PEDIDOS ---------- */
-let orders=[],Q=null;
-const phn=v=>{let d=String(v||"").replace(/\D/g,"");if(d.length==9)d="51"+d;return d.length>=10&&d.length<=15?d:""};
-const phShow=d=>d?"+"+d.replace(/^(\d{2})(\d{3})(\d{3})(\d*)$/,"$1 $2 $3 $4").trim():"";
-async function rOrd(){const{data,error}=await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(500);if(error)return msg(error.message,1);orders=data||[];paintOrd()}
-function paintOrd(){const s=$("#os").value,f=$("#of").value,q=$("#oq").value.toLowerCase().trim();
-const L=orders.filter(o=>(!s||o.status==s)&&(!f||(f=="pend"?!o.attended:o.attended))&&(!q||[o.code,o.customer,o.phone].join(" ").toLowerCase().includes(q)));
-const pend=orders.filter(o=>!o.attended).length;$$("#tabs button[data-t=ped]").forEach(b=>b.textContent="Pedidos"+(pend?" ("+pend+")":""));
-$("#olist").innerHTML=L.map(o=>`<div class="row ord ${o.attended?"":"new"}" style="${o.attended?"":"border-left:6px solid var(--nar)"}">
-<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><b>${esc(o.code)}</b><span>${new Date(o.created_at).toLocaleString("es-PE")}</span><b>${S(o.total)}${+o.quote_discount>0?` <span class="badge">-${+o.quote_discount}% cotizado</span>`:""}</b></div>
-<div class="ctl" style="margin:6px 0"><span>${o.customer?"👤 "+esc(o.customer):"👤 Sin nombre"}</span>${o.phone?`<a class="b" style="text-decoration:none;background:#25D366;border-color:#25D366;color:#073b1b" href="https://wa.me/${o.phone}" target="_blank" rel="noopener">💬 ${phShow(o.phone)}</a>`:'<span class="badge n">Sin número</span>'}<span class="badge ${o.attended?"g":""}" style="${o.attended?"":"background:var(--nar)"}">${o.attended?"✓ Atendido":"Pendiente"}</span></div>
-<ul>${o.items.map(i=>`<li>${i.q} × ${esc(i.name)} (${S(i.price)}${i.pct>0?` · -${+i.pct}% sobre ${S(i.list)}`:""})</li>`).join("")}</ul>${o.note?`<div>📝 ${esc(o.note)}</div>`:""}
-<div class="ctl"><button class="${o.attended?"":"p"} sm" data-att="${o.id}">${o.attended?"Marcar como pendiente":"Marcar atendido"}</button><button class="ok sm" data-quote="${o.id}">Cotizar por WhatsApp</button><select data-o="${o.id}" style="width:auto">${["nuevo","cotizado","confirmado","entregado","cancelado"].map(s=>`<option ${s==o.status?"selected":""}>${s}</option>`).join("")}</select></div></div>`).join("")||"<p>No hay pedidos con ese filtro.</p>"}
-["os","of"].forEach(i=>$("#"+i).onchange=paintOrd);$("#oq").oninput=paintOrd;$("#rel").onclick=rOrd;
-$("#olist").onchange=async e=>{if(!e.target.dataset.o)return;const{error}=await sb.from("orders").update({status:e.target.value}).eq("id",e.target.dataset.o);msg(error?error.message:"Estado actualizado",!!error);if(!error)orders.find(o=>o.id==e.target.dataset.o).status=e.target.value};
-$("#olist").onclick=async e=>{const b=e.target;
-if(b.dataset.att){const o=orders.find(x=>x.id==b.dataset.att),v=!o.attended,row={attended:v,attended_at:v?new Date().toISOString():null};const{error}=await sb.from("orders").update(row).eq("id",o.id);if(error)return msg(error.message,1);Object.assign(o,row);paintOrd();rRes()}
-if(b.dataset.quote)openQ(orders.find(x=>x.id==b.dataset.quote))};
-$("#csv").onclick=()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const rows=[["codigo","fecha","cliente","whatsapp","atendido","estado","total","detalle","notas"]].concat(orders.map(o=>[o.code,o.created_at,o.customer,o.phone,o.attended?"si":"no",o.status,o.total,o.items.map(i=>i.q+"x "+i.name).join(" | "),o.note]));
-const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}));a.download="pedidos-yoorbelle.csv";a.click()};
-
-/* ---------- COTIZACIÓN ---------- */
-function openQ(o){Q={id:o?o.id:null,code:o?o.code:null,items:o?o.items.map(i=>({id:i.id,name:i.name,q:+i.q,price:+i.price,list:i.list??i.price,pct:i.pct||0})):[],dirty:false};
-$("#qn").value=o?o.customer||"":"";$("#qp").value=o?phShow(o.phone).replace(/^\+51 /,""):"";$("#qd_pct").value=o?+o.quote_discount||0:0;
-$("#qadd").innerHTML='<option value="">Agregar producto…</option>'+prods.filter(p=>!p.soldout).map(p=>`<option value="${p.id}">${esc(p.name)} — ${S(fin(p))}</option>`).join("");
-drawQ();$("#qd").showModal()}
-function calcQ(){const sub=Q.items.reduce((s,i)=>s+i.price*i.q,0),pc=Math.min(90,Math.max(0,+$("#qd_pct").value||0)),dis=Math.round(sub*pc)/100,tot=Math.round((sub-dis)*100)/100;return{sub,pc,dis,tot}}
-function msgQ(){const c=calcQ(),n=$("#qn").value.trim(),yp=set.yape||set.whatsapp||"";
-return`Hola${n?" "+n:""} 👋 Te envío esta cotización:\n\n`+Q.items.map(i=>`• ${i.q} × ${i.name} — ${S(i.price*i.q)}`).join("\n")+`\n\n`+(c.pc?`Subtotal: ${S(c.sub)}\nDescuento (${c.pc}%): -${S(c.dis)}\n`:"")+`*Total: ${S(c.tot)}*\n\n¿Me confirmas si está bien o hacemos algún cambio?\nSi todo va bien con el pedido, me envías la captura de tu pago a mi Yape ${phShow(phn(yp))||yp}. ¡Gracias!`}
-function drawQ(){
-$("#qi").innerHTML=Q.items.map((i,k)=>`<div class="row" style="padding:6px 8px;margin-bottom:6px"><b style="flex:1;min-width:140px">${esc(i.name)}</b><label class="inl">Cant. <input type="number" min="1" max="99" value="${i.q}" data-qq="${k}" style="width:64px"></label><label class="inl">S/ <input type="number" step="0.1" min="0" value="${i.price}" data-qpz="${k}" style="width:84px"></label><button class="del sm" data-qrm="${k}">✕</button></div>`).join("")||"<p>Agrega productos a la cotización.</p>";
-const c=calcQ();$("#qsub").textContent=S(c.sub);$("#qdis").textContent="-"+S(c.dis);$("#qtot").textContent=S(c.tot);if(!Q.dirty)$("#qtx").value=msgQ()}
-$("#qi").oninput=e=>{const t=e.target;if(t.dataset.qq!==undefined)Q.items[+t.dataset.qq].q=Math.max(1,+t.value||1);if(t.dataset.qpz!==undefined)Q.items[+t.dataset.qpz].price=Math.max(0,+t.value||0);const c=calcQ();$("#qsub").textContent=S(c.sub);$("#qdis").textContent="-"+S(c.dis);$("#qtot").textContent=S(c.tot);if(!Q.dirty)$("#qtx").value=msgQ()};
-$("#qi").onclick=e=>{if(e.target.dataset.qrm!==undefined){Q.items.splice(+e.target.dataset.qrm,1);drawQ()}};
-$("#qaddb").onclick=()=>{const p=prods.find(x=>x.id==$("#qadd").value);if(!p)return;const ex=Q.items.find(i=>i.id==p.id);if(ex)ex.q++;else Q.items.push({id:p.id,name:p.name,q:1,price:fin(p),list:+p.price,pct:pct(p)});drawQ()};
-$("#qd_pct").oninput=()=>{const c=calcQ();$("#qsub").textContent=S(c.sub);$("#qdis").textContent="-"+S(c.dis);$("#qtot").textContent=S(c.tot);if(!Q.dirty)$("#qtx").value=msgQ()};
-$$(".qpc").forEach(b=>b.onclick=()=>{$("#qd_pct").value=b.dataset.v;$("#qd_pct").oninput()});
-$("#qn").oninput=()=>{if(!Q.dirty)$("#qtx").value=msgQ()};$("#qtx").oninput=()=>Q.dirty=true;
-$("#qcancel").onclick=()=>$("#qd").close();
-$("#qcopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#qtx").value);msg("Texto copiado")}catch(e){$("#qtx").select();msg("Selecciona y copia el texto",1)}};
-$("#nq").onclick=()=>openQ(null);
-$("#qsend").onclick=async()=>{
-if(!Q.items.length)return msg("Agrega al menos un producto",1);const ph=phn($("#qp").value);if(!ph)return msg("Escribe el WhatsApp del cliente (9 dígitos)",1);
-const c=calcQ(),row={customer:$("#qn").value.trim()||null,phone:ph,items:Q.items.map(i=>({id:i.id,name:i.name,list:i.list,pct:i.pct,price:i.price,q:i.q})),total:c.tot,quote_discount:c.pc,quoted_at:new Date().toISOString(),status:"cotizado",attended:true,attended_at:new Date().toISOString()};
-const url="https://wa.me/"+ph+"?text="+encodeURIComponent($("#qtx").value);
-const w=window.open(url,"_blank","noopener");
-const r=Q.id?await sb.from("orders").update(row).eq("id",Q.id):await sb.from("orders").insert({...row,code:"CT-"+Date.now().toString(36).toUpperCase(),note:null});
-if(r.error)msg("Se abrió WhatsApp, pero no se pudo guardar: "+r.error.message,1);else msg("Cotización enviada y guardada");
-if(!w)msg("Tu navegador bloqueó la ventana: permite ventanas emergentes para este sitio",1);
-$("#qd").close();rOrd();rRes()};
-
-/* ---------- AJUSTES ---------- */
-$("#ypsave").onclick=async()=>{const v=$("#yp").value.replace(/\D/g,"");if(v.length<9)return msg("Escribe el número de Yape",1);if(await up([{key:"yape",value:v}]))msg("Yape actualizado")};
-$("#wasave").onclick=async()=>{const v=$("#wa").value.replace(/\D/g,"");if(v.length<9)return msg("Escribe el número con código de país, ej. 51933431802",1);if(await up([{key:"whatsapp",value:v}]))msg("WhatsApp actualizado")};
-function rCats(){$("#clist").innerHTML=cats.map(c=>`<div class="row"><b style="width:110px">${esc(c.slug)}</b><input value="${esc(c.label)}" data-s="${esc(c.slug)}" style="flex:1"><button class="del" data-x="${esc(c.slug)}">Eliminar</button></div>`).join("")}
-$("#clist").onchange=async e=>{if(!e.target.dataset.s)return;const{error}=await sb.from("categories").update({label:e.target.value.trim()}).eq("slug",e.target.dataset.s);msg(error?error.message:"Categoría actualizada",!!error)};
-$("#clist").onclick=async e=>{const s=e.target.dataset.x;if(!s||!confirm("¿Eliminar la categoría? Solo se puede si no tiene productos."))return;const{error}=await sb.from("categories").delete().eq("slug",s);if(error)return msg("No se pudo: la categoría aún tiene productos.",1);loadAll()};
-$("#cadd").onclick=async()=>{const slug=$("#cs").value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-"),lb=$("#cl").value.trim();if(!slug||!lb)return msg("Completa clave y nombre",1);const{error}=await sb.from("categories").insert({slug,label:lb,sort:+$("#co").value||99});if(error)return msg(error.message,1);$("#cs").value=$("#cl").value="";loadAll()};
-boot();
-</script></body></html>
+<script src="admin.js"></script></body></html>
