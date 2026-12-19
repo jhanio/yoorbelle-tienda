@@ -144,8 +144,8 @@ details{margin-top:12px;font-size:14px}details summary{cursor:pointer;font-weigh
 .cr{position:relative;max-width:1500px;margin:0 auto;overflow:hidden}
 .cr-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .cr-track::-webkit-scrollbar{display:none}
-.cr-slide{flex:0 0 100%;scroll-snap-align:center;display:block;position:relative}
-.cr-slide img{width:100%;aspect-ratio:3/1;object-fit:cover;background:#2b1d17}
+.cr-slide{flex:0 0 100%;scroll-snap-align:center;display:block;position:relative;overflow:hidden;height:clamp(240px,34vw,460px);background:#14100E}.cr-slide::before{content:'';position:absolute;inset:-30px;background:var(--bg) center/cover;filter:blur(28px) brightness(.6);transform:scale(1.1)}
+.cr-slide img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
 .cr-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,16,14,.55);color:#fff;font-size:22px;backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
 .cr:hover .cr-btn{opacity:1}.cr-btn:hover{background:var(--ocre);color:var(--azab)}
 .cr-prev{left:14px}.cr-next{right:14px}
@@ -161,7 +161,7 @@ details{margin-top:12px;font-size:14px}details summary{cursor:pointer;font-weigh
 .wa-float:hover{transform:scale(1.1)}.wa-float svg{width:32px;height:32px;fill:#fff}
 body.hasbar .wa-float{bottom:92px}
 @keyframes pulse{0%{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 0 rgba(37,211,102,0)}}
-@media(max-width:600px){.cr-cta{right:8px;bottom:22px;gap:6px}.cr-cta .btn{padding:7px 11px;font-size:11px}.wa-float{width:54px;height:54px}}
+@media(max-width:600px){.cr-slide{height:calc(33vw + 100px)}.cr-slide img{height:33vw;margin-top:12px}.cr-dots{bottom:6px}.cr-cta{right:auto;left:50%;transform:translateX(-50%);bottom:30px;gap:8px;white-space:nowrap;width:max-content}.cr-cta .btn{white-space:nowrap}.cr-cta .btn{padding:7px 11px;font-size:11px}.wa-float{width:54px;height:54px}}
 /* ofertas */
 .gofer{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;background:linear-gradient(90deg,var(--cumbe),var(--nar));color:#fff;border-radius:16px;padding:12px 18px;margin-top:22px;font-weight:700}
 .gofer b{font:800 22px var(--head)}.gofer small{font-weight:600;opacity:.95}
@@ -249,7 +249,7 @@ body.hasbar .wa-float{bottom:92px}
 <footer><div class="band" style="margin:-54px 0 40px"></div><div class="wrap fcols">
 <div><strong>Yoorbelle Perú</strong><p>Diseño y fabricación · Cultura Afro Costera</p></div>
 <div><p>WhatsApp 933 431 802<br>yoorbelle.peru@gmail.com</p><p><a href="https://www.instagram.com/yoorbelle.aretes_souvenirs/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@yoorbelle.personalizados" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/yoorbelle.peru/" target="_blank" rel="noopener">Facebook</a></p></div>
-</div></footer>
+<p style="text-align:center;margin:18px 0 0;font-size:11px;opacity:.35"><a href="admin.html" style="color:inherit">Acceso administrador</a></p></div></footer>
 
 <a class="wa-float" data-q="Hola Yoorbelle, quisiera más información." aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.500 5.800 1.500 6.900 0 12.500-5.600 12.500-12.500S23 3 16 3zm0 22.800c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-4.400 1.200 1.200-4.300-.3-.4a10.300 10.300 0 1 1 9 5.100zm5.600-7.700c-.3-.2-1.800-.9-2.100-1s-.5-.2-.7.200-.8 1-.9 1.100-.3.200-.6 0c-.3-.2-1.300-.5-2.400-1.500-.9-.8-1.500-1.800-1.700-2.100s0-.5.100-.6l.5-.5c.1-.2.200-.3.300-.5s0-.4 0-.5-.7-1.700-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.400 1 2.800 1.200 3 2 3.100 4.900 4.300c.7.300 1.200.5 1.600.6.700.2 1.300.2 1.800.1.500-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400s-.3-.2-.6-.4z"/></svg></a>
 <button id="bar" aria-label="Revisar mi pedido"><span id="bc"></span><span id="bt"></span></button>
@@ -322,7 +322,7 @@ setInterval(()=>{let exp=false;document.querySelectorAll(".cd").forEach(e=>{if(n
 function carousel(list,secs){
 const now=new Date(),L=list.filter(b=>b.active&&(!b.starts_at||new Date(b.starts_at)<=now)&&(!b.ends_at||new Date(b.ends_at)>now));
 if(!L.length)return;$("#promo").hidden=false;
-const T=$("#crt");T.innerHTML=L.map((b,i)=>'<a class="cr-slide" href="'+(b.link||"#tienda")+'" aria-label="'+(b.title||"Promoción")+'"><img src="'+b.image_url+'" alt="'+(b.title||"Promoción Yoorbelle")+'"'+(i?' loading="lazy"':"")+'></a>').join("");
+const T=$("#crt");T.innerHTML=L.map((b,i)=>'<a class="cr-slide" style="--bg:url(\''+b.image_url+'\')" href="'+(b.link||"#tienda")+'" aria-label="'+(b.title||"Promoción")+'"><img src="'+b.image_url+'" alt="'+(b.title||"Promoción Yoorbelle")+'"'+(i?' loading="lazy"':"")+'></a>').join("");
 const D=$("#crd");D.innerHTML=L.length>1?L.map((_,i)=>'<i data-i="'+i+'"></i>').join(""):"";
 $("#crp").hidden=$("#crn").hidden=L.length<2;
 let idx=0,hold=false;const go=i=>{idx=(i+L.length)%L.length;T.scrollTo({left:idx*T.clientWidth,behavior:"smooth"})};
