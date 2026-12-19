@@ -298,9 +298,22 @@ $("#blist").onchange=async e=>{const t=e.target,f=t.dataset.bf,id=t.closest("[da
 let v=t.type=="checkbox"?t.checked:t.type=="number"?+t.value:t.type=="datetime-local"?iso(t.value):t.value;
 const{error}=await sb.from("banners").update({[f]:v}).eq("id",id);msg(error?error.message:"Guardado",!!error);if(!error)Object.assign(banners.find(b=>b.id==id),{[f]:v})};
 $("#blist").onclick=async e=>{const id=e.target.dataset.bdel;if(!id||!confirm("¿Eliminar esta imagen del carrusel?"))return;const{error}=await sb.from("banners").delete().eq("id",id);if(error)return msg(error.message,1);msg("Eliminada");loadAll()};
-$("#bnadd").onclick=async()=>{const file=$("#bnfile").files[0];if(!file)return msg("Elige una imagen",1);$("#bnadd").disabled=true;
-try{const url=await upload(file,1800,"banners/");const{error}=await sb.from("banners").insert({image_url:url,title:$("#bntitle").value.trim(),sort:(banners.reduce((m,b)=>Math.max(m,b.sort),0)+1)});if(error)throw error;$("#bnfile").value=$("#bntitle").value="";msg("Imagen agregada al carrusel");await loadAll()}catch(x){msg(x.message,1)}$("#bnadd").disabled=false};
-
+$("#bnadd").onclick=async()=>{const files=[...$("#bnfile").files];if(!files.length)return msg("Elige una o varias imágenes",1);$("#bnadd").disabled=true;let ok=0,n=banners.reduce((m,b)=>Math.max(m,b.sort),0);
+try{for(const [i,file] of files.entries()){msg("Subiendo "+(i+1)+" de "+files.length+"…");const url=await upload(file,1800,"banners/");const{error}=await sb.from("banners").insert({image_url:url,title:files.length==1?$("#bntitle").value.trim():"",sort:++n});if(error)throw error;ok++}
+$("#bnfile").value=$("#bntitle").value="";msg(ok+" imagen(es) agregadas al carrusel")}catch(x){msg(x.message+" (se subieron "+ok+")",1)}$("#bnadd").disabled=false;await loadAll()};
+/* subida múltiple de fotos de productos */
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\.[a-z0-9]+$/,"").replace(/[^a-z0-9]+/g," ").trim();
+$("#multi").onclick=()=>$("#multif").click();
+$("#multif").onchange=async()=>{const files=[...$("#multif").files];if(!files.length)return;
+const cat=$("#fc").value||cats[0]?.slug;
+const price=+prompt("Se subirán "+files.length+" fotos.\n\n• Si el nombre del archivo coincide con un producto (ej. «Aretes Círculo.jpg»), se pone la foto a ese producto.\n• Si no coincide, se crea un producto nuevo en la categoría «"+label(cat)+"» con el nombre del archivo.\n\nPrecio para los productos nuevos (S/):","25");
+if(!(price>=0)){$("#multif").value="";return}
+const P=$("#mprog");P.hidden=false;let upd=0,add=0,fail=0,sort=prods.reduce((m,p)=>Math.max(m,p.sort||0),0);
+for(const [i,f] of files.entries()){P.textContent="Subiendo "+(i+1)+" de "+files.length+": "+f.name;
+try{const url=await upload(f,900),key=norm(f.name),ex=prods.find(p=>norm(p.name)==key);
+if(ex){const{error}=await sb.from("products").update({image_url:url}).eq("id",ex.id);if(error)throw error;upd++}
+else{const name=f.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();const{error}=await sb.from("products").insert({name:name.charAt(0).toUpperCase()+name.slice(1),category:cat,price,detail:"",image_url:url,motif:0,active:true,soldout:false,sort:++sort});if(error)throw error;add++}}catch(x){fail++}}
+P.hidden=true;$("#multif").value="";msg(upd+" fotos asignadas, "+add+" productos nuevos"+(fail?", "+fail+" fallaron":""),!!fail);await loadAll()};
 
 /* ---------- AJUSTES ---------- */
 $("#ypsave").onclick=async()=>{const v=$("#yp").value.replace(/\D/g,"");if(v.length<9)return msg("Escribe el número de Yape",1);if(await up([{key:"yape",value:v}]))msg("Yape actualizado")};

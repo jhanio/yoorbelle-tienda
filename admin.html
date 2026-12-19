@@ -76,7 +76,8 @@ dialog label{display:block;font-weight:600;margin-top:10px}.g2{display:grid;grid
 
 <!-- PRODUCTOS -->
 <div id="t-prod" hidden>
-<div class="bar"><input id="q" placeholder="Buscar producto…"><select id="fc"></select><select id="fs"><option value="">Todos</option><option value="desc">Con descuento</option><option value="agot">Agotados</option><option value="oculto">Ocultos</option><option value="sinfoto">Sin foto</option></select><button class="p" id="new">+ Nuevo producto</button></div>
+<div class="bar"><input id="q" placeholder="Buscar producto…"><select id="fc"></select><select id="fs"><option value="">Todos</option><option value="desc">Con descuento</option><option value="agot">Agotados</option><option value="oculto">Ocultos</option><option value="sinfoto">Sin foto</option></select><button class="p" id="new">+ Nuevo producto</button><button class="ok" id="multi">📷 Subir varias fotos</button><input id="multif" type="file" accept="image/*" multiple hidden></div>
+<p class="hint" id="mprog" hidden></p>
 <div class="row" id="bulk" style="background:#fff8e8">
 <label><input type="checkbox" id="selall"> Seleccionar visibles</label><b id="selc">0 seleccionados</b>
 <span class="inl">Precio <input id="bpct" type="number" step="1" value="10" style="width:70px">% <button class="sm" data-bulk="up">Subir</button><button class="sm" data-bulk="down">Bajar</button></span>
@@ -103,7 +104,7 @@ dialog label{display:block;font-weight:600;margin-top:10px}.g2{display:grid;grid
 <div class="ctl"><input id="cspd" type="range" min="2" max="15" step="0.5" style="width:260px"><b id="cspdv"></b><button class="p" id="cspdsave">Guardar</button></div>
 <p class="hint">Segundos que se muestra cada imagen. Menos segundos = avanza más rápido.</p></div></details>
 <details class="card" open><summary>➕ Agregar imagen al carrusel</summary><div class="in">
-<div class="ctl"><input id="bnfile" type="file" accept="image/*" style="width:auto"><input id="bntitle" placeholder="Título (opcional, para accesibilidad)" style="flex:1;min-width:200px"><button class="p" id="bnadd">Subir</button></div>
+<div class="ctl"><input id="bnfile" type="file" accept="image/*" multiple style="width:auto"><input id="bntitle" placeholder="Título (opcional, para accesibilidad)" style="flex:1;min-width:200px"><button class="p" id="bnadd">Subir</button></div>
 <p class="hint">Recomendado: imagen horizontal 3:1 (ej. 2100 × 700 px). Puedes programar fechas de inicio y fin en cada imagen.</p></div></details>
 <div id="blist"></div>
 </div>
