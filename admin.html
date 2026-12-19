@@ -2,26 +2,42 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Administrador | Yoorbelle</title>
 <style>
-:root{--ink:#2A1710;--azab:#17110F;--ocre:#E8A21A;--cumbe:#C8312B;--selva:#2E8B3A;--line:#EADCC9}
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#FFFCF7;color:var(--ink)}
-header{background:var(--azab);color:var(--ocre);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:8px solid var(--ocre)}
-header b{font-size:20px}main{max-width:960px;margin:0 auto;padding:16px}
-button,.b{font:inherit;font-weight:700;border:2px solid var(--azab);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer}
-.p{background:var(--azab);color:var(--ocre)}.del{border-color:var(--cumbe);color:var(--cumbe)}
-input,select,textarea{font:inherit;border:1.5px solid var(--line);border-radius:8px;padding:8px;width:100%}
-.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.tabs .on{background:var(--ocre)}
-.bar{display:flex;gap:10px;margin-bottom:12px}.bar input{flex:1}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:#fff}
-.row.off{opacity:.55}.th{width:56px;height:56px;border-radius:6px;background:var(--line);overflow:hidden;flex:none}.th img{width:100%;height:100%;object-fit:cover}
-.nm{flex:1;min-width:150px}.nm small{display:block;color:#6E5446}.pr{width:90px}.row label{display:flex;gap:6px;align-items:center;white-space:nowrap}.row label input{width:auto}
-.box{max-width:380px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}.box input{margin-bottom:10px}
-dialog{border:0;border-radius:12px;padding:20px;width:min(520px,94vw)}dialog::backdrop{background:rgba(0,0,0,.55)}
-dialog label{display:block;font-weight:600;margin-top:10px}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+:root{--ink:#2A1710;--azab:#17110F;--ocre:#E8A21A;--cumbe:#C8312B;--selva:#2E8B3A;--nar:#F26A1B;--line:#EADCC9;--cream:#FBF6EE;--mute:#6E5446}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink)}
+header{background:var(--azab);color:var(--ocre);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:6px solid var(--ocre);position:sticky;top:0;z-index:20}
+header b{font-size:19px}header a{color:#fff;font-size:13px;margin-right:14px}main{max-width:1040px;margin:0 auto;padding:16px}
+button,.b{font:inherit;font-weight:700;border:2px solid var(--azab);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+button:hover{background:#f3e8d6}.p{background:var(--azab);color:var(--ocre)}.p:hover{background:#000}.del{border-color:var(--cumbe);color:var(--cumbe)}.ok{background:var(--selva);border-color:var(--selva);color:#fff}.ok:hover{background:#25712f}
+.sm{padding:3px 9px;font-size:13px;border-width:1.5px}
+input,select,textarea{font:inherit;border:1.5px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;background:#fff}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;position:sticky;top:56px;z-index:15;background:var(--cream);padding:6px 0}.tabs button.on{background:var(--ocre)}
+.bar{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;align-items:center}.bar input,.bar select{flex:1;min-width:140px;width:auto}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff}
+.row.off{opacity:.55}.row.sel{outline:2px solid var(--ocre)}
+.th{width:54px;height:54px;border-radius:8px;background:var(--line);overflow:hidden;flex:none}.th img{width:100%;height:100%;object-fit:cover}
+.nm{flex:1;min-width:160px}.nm small{display:block;color:var(--mute)}.pr{width:90px}
+.row label,.inl{display:flex;gap:6px;align-items:center;white-space:nowrap}.row label input[type=checkbox],.inl input[type=checkbox]{width:auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.card>summary{cursor:pointer;padding:12px 14px;font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap;list-style:none}
+.card>summary::-webkit-details-marker{display:none}.card>summary:before{content:"▸";color:var(--nar)}.card[open]>summary:before{content:"▾"}
+.card .in{padding:4px 14px 14px;border-top:1px solid var(--line)}
+.badge{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--cumbe);color:#fff}.badge.g{background:var(--selva)}.badge.n{background:#d8c9b3;color:var(--ink)}
+.old{text-decoration:line-through;color:var(--mute);font-size:13px}.now{color:var(--cumbe);font-weight:800}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.ctl input[type=number]{width:84px}.ctl input[type=datetime-local]{width:210px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{padding:2px 9px;font-size:12px;border-width:1.5px;border-radius:999px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.kpi b{display:block;font-size:26px}.kpi span{color:var(--mute);font-size:13px}
+.box{max-width:380px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}.box input{margin-bottom:10px}
+dialog{border:0;border-radius:14px;padding:20px;width:min(540px,94vw)}dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog label{display:block;font-weight:600;margin-top:10px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #prev{max-height:110px;margin-top:8px;border-radius:6px}
 #msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;z-index:99}
 .ord{display:block}.ord ul{margin:6px 0;padding-left:20px}[hidden]{display:none!important}
+.bn{display:grid;grid-template-columns:240px 1fr;gap:14px}.bn img{width:100%;border-radius:8px;aspect-ratio:3/1;object-fit:cover;background:var(--line)}
+.hint{color:var(--mute);font-size:13px;margin:4px 0 0}
+@media(max-width:700px){.bn{grid-template-columns:1fr}}
 </style></head><body>
-<header><b>Yoorbelle · Administrador</b><button id="out" hidden>Salir</button></header>
+<header><b>Yoorbelle · Administrador</b><span><a href="index.html" target="_blank">Ver tienda</a><button id="out" hidden class="sm">Salir</button></span></header>
 <div id="msg" hidden></div>
 
 <section id="login" class="box" hidden>
@@ -31,15 +47,49 @@ dialog label{display:block;font-weight:600;margin-top:10px}.g{display:grid;grid-
 </section>
 
 <main id="app" hidden>
-<div class="tabs"><button data-t="prod">Productos</button><button data-t="ped">Pedidos</button><button data-t="aju">Ajustes</button></div>
+<div class="tabs" id="tabs"><button data-t="res">Resumen</button><button data-t="prod">Productos</button><button data-t="promo">Promociones</button><button data-t="ban">Banner</button><button data-t="ped">Pedidos</button><button data-t="aju">Ajustes</button></div>
 
+<!-- RESUMEN -->
+<div id="t-res" hidden><div class="kpi" id="kpi"></div><h3>Más vendidos</h3><div id="top"></div></div>
+
+<!-- PRODUCTOS -->
 <div id="t-prod" hidden>
-<div class="bar"><input id="q" placeholder="Buscar producto…"><button class="p" id="new">+ Nuevo</button></div>
+<div class="bar"><input id="q" placeholder="Buscar producto…"><select id="fc"></select><select id="fs"><option value="">Todos</option><option value="desc">Con descuento</option><option value="agot">Agotados</option><option value="oculto">Ocultos</option><option value="sinfoto">Sin foto</option></select><button class="p" id="new">+ Nuevo producto</button></div>
+<div class="row" id="bulk" style="background:#fff8e8">
+<label><input type="checkbox" id="selall"> Seleccionar visibles</label><b id="selc">0 seleccionados</b>
+<span class="inl">Precio <input id="bpct" type="number" step="1" value="10" style="width:70px">% <button class="sm" data-bulk="up">Subir</button><button class="sm" data-bulk="down">Bajar</button></span>
+<button class="sm" data-bulk="soldout">Agotado</button><button class="sm" data-bulk="avail">Disponible</button><button class="sm" data-bulk="hide">Ocultar</button><button class="sm" data-bulk="show">Mostrar</button><button class="sm del" data-bulk="del">Eliminar</button>
+</div>
 <div id="plist"></div>
 </div>
 
-<div id="t-ped" hidden><div class="bar"><button id="rel">Actualizar</button></div><div id="olist"></div></div>
+<!-- PROMOCIONES -->
+<div id="t-promo" hidden>
+<details class="card" open><summary>🏷️ Descuento para toda la tienda <span id="gstat"></span></summary><div class="in ctl" id="gctl" style="display:block">
+<div class="ctl"><label class="inl">Descuento <input id="gpct" type="number" min="0" max="90" step="1"> %</label><input id="glabel" placeholder="Texto (ej. Oferta de Navidad)" style="flex:1;min-width:180px"></div>
+<div class="ctl"><label class="inl">Termina <input id="gend" type="datetime-local"></label><div class="chips" data-chips></div></div>
+<div class="ctl"><button class="ok" data-act="g-apply">Activar en toda la tienda</button><button class="del" data-act="g-clear">Quitar descuento global</button></div>
+<p class="hint">Si un producto tiene su propio descuento, el comprador recibe el mayor de los dos. Al llegar la fecha de fin, el descuento desaparece solo.</p>
+</div></details>
+<h3 style="margin:18px 0 8px">Por categoría y por producto</h3>
+<div id="pgroups"></div>
+</div>
 
+<!-- BANNER -->
+<div id="t-ban" hidden>
+<details class="card" open><summary>⏱️ Velocidad del carrusel</summary><div class="in">
+<div class="ctl"><input id="cspd" type="range" min="2" max="15" step="0.5" style="width:260px"><b id="cspdv"></b><button class="p" id="cspdsave">Guardar</button></div>
+<p class="hint">Segundos que se muestra cada imagen. Menos segundos = avanza más rápido.</p></div></details>
+<details class="card" open><summary>➕ Agregar imagen al carrusel</summary><div class="in">
+<div class="ctl"><input id="bnfile" type="file" accept="image/*" style="width:auto"><input id="bntitle" placeholder="Título (opcional, para accesibilidad)" style="flex:1;min-width:200px"><button class="p" id="bnadd">Subir</button></div>
+<p class="hint">Recomendado: imagen horizontal 3:1 (ej. 2100 × 700 px). Puedes programar fechas de inicio y fin en cada imagen.</p></div></details>
+<div id="blist"></div>
+</div>
+
+<!-- PEDIDOS -->
+<div id="t-ped" hidden><div class="bar"><select id="os"><option value="">Todos los estados</option><option>nuevo</option><option>confirmado</option><option>entregado</option><option>cancelado</option></select><button id="rel">Actualizar</button><button id="csv">Descargar CSV</button></div><div id="olist"></div></div>
+
+<!-- AJUSTES -->
 <div id="t-aju" hidden>
 <h3>WhatsApp que recibe los pedidos</h3>
 <div class="bar"><input id="wa" placeholder="51933431802"><button class="p" id="wasave">Guardar</button></div>
@@ -51,68 +101,153 @@ dialog label{display:block;font-weight:600;margin-top:10px}.g{display:grid;grid-
 <dialog id="dlg"><form id="pf">
 <h3 id="dt" style="margin:0"></h3><input type="hidden" name="pid"><input type="hidden" name="purl">
 <label>Nombre<input name="pname" required maxlength="90"></label>
-<div class="g"><label>Categoría<select name="pcat" required></select></label><label>Precio (S/)<input name="pprice" type="number" step="0.1" min="0" required></label></div>
+<div class="g2"><label>Categoría<select name="pcat" required></select></label><label>Precio de lista (S/)<input name="pprice" type="number" step="0.1" min="0" required></label></div>
 <label>Detalle (ej. Colgante, par)<input name="pdetail" maxlength="80"></label>
 <label>Foto<input name="pphoto" type="file" accept="image/*"></label><img id="prev" alt="" hidden>
 <label style="font-weight:400"><input name="prm" type="checkbox" style="width:auto"> Quitar la foto actual</label>
-<div class="g"><label>Orden<input name="psort" type="number" value="0"></label><label>Patrón si no hay foto<select name="pmotif"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+<div class="g2"><label>Orden<input name="psort" type="number" value="0"></label><label>Patrón si no hay foto<select name="pmotif"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
 <label style="font-weight:400"><input name="pactive" type="checkbox" checked style="width:auto"> Visible en la tienda</label>
+<label style="font-weight:400"><input name="psold" type="checkbox" style="width:auto"> Agotado</label>
 <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px"><button type="button" id="cancel">Cancelar</button><button class="p" id="save">Guardar</button></div>
 </form></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
-const sb=supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY),$=s=>document.querySelector(s),S=n=>"S/ "+(+n).toFixed(2);
+const sb=supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],S=n=>"S/ "+(+n).toFixed(2);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let cats=[],prods=[];
+let cats=[],prods=[],banners=[],set={},sel=new Set();
 const msg=(t,bad)=>{const m=$("#msg");m.textContent=t;m.style.background=bad?"#C8312B":"#2E8B3A";m.hidden=false;clearTimeout(msg.t);msg.t=setTimeout(()=>m.hidden=true,3200)};
 const show=v=>{$("#login").hidden=v!="login";$("#app").hidden=v!="app";$("#out").hidden=v!="app"};
 const label=c=>(cats.find(x=>x.slug==c)||{}).label||c;
+const loc=d=>{if(!d)return"";d=new Date(d);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+const iso=v=>v?new Date(v).toISOString():null;
+const fmt=d=>d?new Date(d).toLocaleString("es-PE",{dateStyle:"short",timeStyle:"short"}):"";
+const gAct=()=>+set.g_disc_pct>0&&(!set.g_disc_ends||new Date(set.g_disc_ends)>new Date());
+const iAct=p=>+p.discount_pct>0&&(!p.discount_ends||new Date(p.discount_ends)>new Date());
+const pct=p=>Math.max(iAct(p)?+p.discount_pct:0,gAct()?+set.g_disc_pct:0);
+const fin=p=>Math.round(p.price*(1-pct(p)/100)*100)/100;
+const priceHtml=p=>pct(p)?`<span class="old">${S(p.price)}</span> <span class="now">${S(fin(p))}</span> <span class="badge">-${+pct(p)}%</span>`:`<b>${S(p.price)}</b>`;
+const up=async(rows)=>{const{error}=await sb.from("settings").upsert(rows);if(error){msg(error.message,1);return false}Object.assign(set,...rows.map(r=>({[r.key]:r.value})));return true};
+
 async function boot(){
 const{data:{session}}=await sb.auth.getSession();if(!session)return show("login");
 const{data:a}=await sb.from("admins").select("user_id").maybeSingle();
 if(!a){await sb.auth.signOut();$("#lerr").textContent="Esta cuenta no tiene permisos de administrador.";return show("login")}
-show("app");await loadAll();tab(localStorage.yt||"prod")}
+show("app");await loadAll();tab(localStorage.yt||"res")}
 async function loadAll(){
-const[c,p,s]=await Promise.all([sb.from("categories").select("*").order("sort"),sb.from("products").select("*").order("sort").order("created_at"),sb.from("settings").select("*").eq("key","whatsapp").maybeSingle()]);
-cats=c.data||[];prods=p.data||[];$("#wa").value=s.data?s.data.value:"";
-$("#pf").pcat.innerHTML=cats.map(x=>`<option value="${esc(x.slug)}">${esc(x.label)}</option>`).join("");rProd();rCats()}
-function tab(t){localStorage.yt=t;["prod","ped","aju"].forEach(k=>$("#t-"+k).hidden=k!=t);document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));if(t=="ped")rOrd()}
+const[c,p,s,b]=await Promise.all([sb.from("categories").select("*").order("sort"),sb.from("products").select("*").order("sort").order("created_at"),sb.from("settings").select("*"),sb.from("banners").select("*").order("sort")]);
+cats=c.data||[];prods=p.data||[];banners=b.data||[];set={};(s.data||[]).forEach(r=>set[r.key]=r.value);
+$("#wa").value=set.whatsapp||"";$("#pf").pcat.innerHTML=cats.map(x=>`<option value="${esc(x.slug)}">${esc(x.label)}</option>`).join("");
+$("#fc").innerHTML='<option value="">Todas las categorías</option>'+cats.map(x=>`<option value="${esc(x.slug)}">${esc(x.label)}</option>`).join("");
+rProd();rPromo();rBan();rCats();rRes();if(!$("#t-ped").hidden)rOrd()}
+function tab(t){localStorage.yt=t;["res","prod","promo","ban","ped","aju"].forEach(k=>$("#t-"+k).hidden=k!=t);$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));if(t=="ped")rOrd()}
 $("#go").onclick=async()=>{$("#lerr").textContent="";const{error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});if(error)$("#lerr").textContent="Correo o contraseña incorrectos.";else boot()};
 $("#pw").onkeydown=e=>{if(e.key=="Enter")$("#go").click()};
 $("#out").onclick=async()=>{await sb.auth.signOut();show("login")};
-document.querySelector(".tabs").onclick=e=>{if(e.target.dataset.t)tab(e.target.dataset.t)};
+$("#tabs").onclick=e=>{if(e.target.dataset.t)tab(e.target.dataset.t)};
 
-function rProd(){const q=$("#q").value.toLowerCase();
-$("#plist").innerHTML=prods.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`<div class="row ${p.active?"":"off"}"><div class="th">${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:""}</div><div class="nm"><b>${esc(p.name)}</b><small>${esc(label(p.category))}</small></div><label>S/ <input class="pr" type="number" step="0.1" min="0" value="${p.price}" data-id="${p.id}"></label><label><input type="checkbox" class="ac" data-id="${p.id}" ${p.active?"checked":""}> Visible</label><button data-e="${p.id}">Editar</button><button class="del" data-d="${p.id}">Eliminar</button></div>`).join("")||"<p>No hay productos.</p>"}
-$("#q").oninput=rProd;
+/* ---------- RESUMEN ---------- */
+async function rRes(){
+const{data}=await sb.from("orders").select("code,total,status,items,created_at").order("created_at",{ascending:false}).limit(1000);const o=data||[];
+const ok=o.filter(x=>x.status!="cancelado"),w=Date.now()-7*864e5;
+const sum=a=>a.reduce((s,x)=>s+ +x.total,0);
+const nPromo=prods.filter(p=>pct(p)>0).length;
+$("#kpi").innerHTML=[["Pedidos nuevos",o.filter(x=>x.status=="nuevo").length],["Pedidos totales",ok.length],["Ventas totales",S(sum(ok))],["Ventas últimos 7 días",S(sum(ok.filter(x=>new Date(x.created_at)>w)))],["Productos con descuento",nPromo],["Productos agotados",prods.filter(p=>p.soldout).length],["Productos visibles",prods.filter(p=>p.active).length+" de "+prods.length]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join("");
+const m={};ok.forEach(x=>(x.items||[]).forEach(i=>m[i.name]=(m[i.name]||0)+i.q));
+const t=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8);
+$("#top").innerHTML=t.length?t.map(([n,q])=>`<div class="row"><b style="flex:1">${esc(n)}</b><span>${q} uds.</span></div>`).join(""):"<p>Aún no hay ventas registradas.</p>"}
+
+/* ---------- PRODUCTOS ---------- */
+function vis(){const q=$("#q").value.toLowerCase(),c=$("#fc").value,f=$("#fs").value;
+return prods.filter(p=>p.name.toLowerCase().includes(q)&&(!c||p.category==c)&&(!f||(f=="desc"&&pct(p)>0)||(f=="agot"&&p.soldout)||(f=="oculto"&&!p.active)||(f=="sinfoto"&&!p.image_url)))}
+function rProd(){const v=vis();
+$("#plist").innerHTML=v.map(p=>`<div class="row ${p.active?"":"off"} ${sel.has(p.id)?"sel":""}"><input type="checkbox" class="sl" data-id="${p.id}" ${sel.has(p.id)?"checked":""} style="width:auto"><div class="th">${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:""}</div><div class="nm"><b>${esc(p.name)}</b> ${p.soldout?'<span class="badge n">Agotado</span>':""}<small>${esc(label(p.category))} · ${priceHtml(p)}</small></div><label>S/ <input class="pr" type="number" step="0.1" min="0" value="${p.price}" data-id="${p.id}"></label><label><input type="checkbox" class="ac" data-id="${p.id}" ${p.active?"checked":""}> Visible</label><button data-e="${p.id}">Editar</button></div>`).join("")||"<p>No hay productos con ese filtro.</p>";
+$("#selc").textContent=sel.size+" seleccionados"}
+["q","fc","fs"].forEach(i=>$("#"+i).oninput=rProd);
+$("#selall").onchange=e=>{vis().forEach(p=>e.target.checked?sel.add(p.id):sel.delete(p.id));rProd()};
 $("#plist").onchange=async e=>{const t=e.target,id=t.dataset.id;if(!id)return;
+if(t.classList.contains("sl")){t.checked?sel.add(id):sel.delete(id);rProd();return}
 const row=t.classList.contains("pr")?{price:+t.value}:{active:t.checked};
-const{error}=await sb.from("products").update(row).eq("id",id);if(error)return msg(error.message,1);msg("Guardado");Object.assign(prods.find(p=>p.id==id),row);rProd()};
-$("#plist").onclick=async e=>{const b=e.target;
-if(b.dataset.e)edit(prods.find(p=>p.id==b.dataset.e));
-if(b.dataset.d&&confirm("¿Eliminar este producto? No se puede deshacer.")){const{error}=await sb.from("products").delete().eq("id",b.dataset.d);if(error)return msg(error.message,1);msg("Eliminado");loadAll()}};
+const{error}=await sb.from("products").update(row).eq("id",id);if(error)return msg(error.message,1);msg("Guardado");Object.assign(prods.find(p=>p.id==id),row);rProd();rPromo()};
+$("#plist").onclick=e=>{const b=e.target;if(b.dataset.e)edit(prods.find(p=>p.id==b.dataset.e))};
+$("#bulk").onclick=async e=>{const a=e.target.dataset.bulk;if(!a)return;const ids=[...sel];if(!ids.length)return msg("Selecciona productos primero",1);
+if(a=="del"){if(!confirm("¿Eliminar "+ids.length+" productos? No se puede deshacer."))return;const{error}=await sb.from("products").delete().in("id",ids);if(error)return msg(error.message,1);sel.clear();msg("Eliminados");return loadAll()}
+if(a=="up"||a=="down"){const k=+$("#bpct").value;if(!(k>0&&k<=90))return msg("Escribe un porcentaje entre 1 y 90",1);const f=a=="up"?1+k/100:1-k/100;
+if(!confirm((a=="up"?"Subir ":"Bajar ")+"el precio de lista de "+ids.length+" productos un "+k+"%?"))return;
+for(const id of ids){const p=prods.find(x=>x.id==id),n=Math.max(0.5,Math.round(p.price*f*2)/2);const{error}=await sb.from("products").update({price:n}).eq("id",id);if(error)return msg(error.message,1)}
+msg("Precios actualizados");return loadAll()}
+const row={soldout:{soldout:true},avail:{soldout:false},hide:{active:false},show:{active:true}}[a];
+const{error}=await sb.from("products").update(row).in("id",ids);if(error)return msg(error.message,1);msg("Listo");loadAll()};
 const f=$("#pf");
 function edit(p){p=p||{};f.reset();f.pid.value=p.id||"";f.purl.value=p.image_url||"";$("#dt").textContent=p.id?"Editar producto":"Nuevo producto";
-f.pname.value=p.name||"";if(p.category)f.pcat.value=p.category;f.pprice.value=p.price??"";f.pdetail.value=p.detail||"";f.psort.value=p.sort??(prods.length+1);f.pmotif.value=p.motif||0;f.pactive.checked=p.active!==false;
+f.pname.value=p.name||"";if(p.category)f.pcat.value=p.category;f.pprice.value=p.price??"";f.pdetail.value=p.detail||"";f.psort.value=p.sort??(prods.length+1);f.pmotif.value=p.motif||0;f.pactive.checked=p.active!==false;f.psold.checked=!!p.soldout;
 $("#prev").hidden=!p.image_url;$("#prev").src=p.image_url||"";$("#dlg").showModal()}
 $("#new").onclick=()=>edit();$("#cancel").onclick=()=>$("#dlg").close();
 f.pphoto.onchange=()=>{const x=f.pphoto.files[0];if(x){$("#prev").src=URL.createObjectURL(x);$("#prev").hidden=false}};
-async function shrink(file,max=900){const b=await createImageBitmap(file),k=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,"image/jpeg",.82))}
+async function shrink(file,max=900,q=.82){const b=await createImageBitmap(file),k=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,"image/jpeg",q))}
+async function upload(file,max,folder=""){const path=folder+crypto.randomUUID()+".jpg",r=await sb.storage.from("productos").upload(path,await shrink(file,max),{contentType:"image/jpeg"});if(r.error)throw r.error;return sb.storage.from("productos").getPublicUrl(path).data.publicUrl}
 f.onsubmit=async e=>{e.preventDefault();$("#save").disabled=true;
-try{let url=f.prm.checked?"":f.purl.value;const file=f.pphoto.files[0];
-if(file){const path=crypto.randomUUID()+".jpg",up=await sb.storage.from("productos").upload(path,await shrink(file),{contentType:"image/jpeg"});if(up.error)throw up.error;url=sb.storage.from("productos").getPublicUrl(path).data.publicUrl}
-const row={name:f.pname.value.trim(),category:f.pcat.value,price:+f.pprice.value,detail:f.pdetail.value.trim(),image_url:url||null,motif:+f.pmotif.value,active:f.pactive.checked,sort:+f.psort.value||0};
+try{let url=f.prm.checked?"":f.purl.value;const file=f.pphoto.files[0];if(file)url=await upload(file,900);
+const row={name:f.pname.value.trim(),category:f.pcat.value,price:+f.pprice.value,detail:f.pdetail.value.trim(),image_url:url||null,motif:+f.pmotif.value,active:f.pactive.checked,soldout:f.psold.checked,sort:+f.psort.value||0};
 const r=f.pid.value?await sb.from("products").update(row).eq("id",f.pid.value):await sb.from("products").insert(row);
 if(r.error)throw r.error;$("#dlg").close();msg("Producto guardado");await loadAll()}catch(x){msg(x.message,1)}$("#save").disabled=false};
 
-async function rOrd(){const{data,error}=await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(100);if(error)return msg(error.message,1);
-$("#olist").innerHTML=(data||[]).map(o=>`<div class="row ord"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(o.code)}</b><span>${new Date(o.created_at).toLocaleString("es-PE")}</span><b>${S(o.total)}</b></div>${o.customer?`<div>Cliente: ${esc(o.customer)}</div>`:""}<ul>${o.items.map(i=>`<li>${i.q} × ${esc(i.name)} (${S(i.price)})</li>`).join("")}</ul>${o.note?`<div>Notas: ${esc(o.note)}</div>`:""}<select data-o="${o.id}" style="width:auto;margin-top:6px">${["nuevo","confirmado","entregado","cancelado"].map(s=>`<option ${s==o.status?"selected":""}>${s}</option>`).join("")}</select></div>`).join("")||"<p>Aún no hay pedidos.</p>"}
-$("#rel").onclick=rOrd;
-$("#olist").onchange=async e=>{if(!e.target.dataset.o)return;const{error}=await sb.from("orders").update({status:e.target.value}).eq("id",e.target.dataset.o);msg(error?error.message:"Estado actualizado",!!error)};
+/* ---------- PROMOCIONES ---------- */
+const CH=[["24 h",24],["3 días",72],["7 días",168],["Fin de mes",-1],["Sin fin",0]];
+const chipsHtml=()=>CH.map(([t,h])=>`<button type="button" data-chip="${h}">${t}</button>`).join("");
+function chipEnd(h){if(h==0)return"";const d=h<0?new Date(new Date().getFullYear(),new Date().getMonth()+1,1,0,0):new Date(Date.now()+h*36e5);if(h<0)d.setMinutes(-1);return loc(d)}
+function rPromo(){
+$("#gpct").value=set.g_disc_pct&&+set.g_disc_pct?set.g_disc_pct:"";$("#glabel").value=set.g_disc_label||"";$("#gend").value=loc(set.g_disc_ends);
+$("#gstat").innerHTML=gAct()?`<span class="badge g">ACTIVO -${+set.g_disc_pct}%${set.g_disc_ends?" hasta "+fmt(set.g_disc_ends):""}</span>`:'<span class="badge n">Sin descuento global</span>';
+$$("[data-chips]").forEach(c=>c.innerHTML=chipsHtml());
+$("#pgroups").innerHTML=cats.map(c=>{const ps=prods.filter(p=>p.category==c.slug),n=ps.filter(iAct).length;
+return`<details class="card" data-cat="${esc(c.slug)}"><summary>${esc(c.label)} <small style="color:var(--mute);font-weight:400">${ps.length} productos</small> ${n?`<span class="badge">${n} con descuento</span>`:""}</summary><div class="in">
+<div class="ctl" data-scope="cat"><b>Toda la categoría:</b><input type="number" min="1" max="90" placeholder="%" data-f="pct"><input type="datetime-local" data-f="end"><div class="chips">${chipsHtml()}</div><button class="ok sm" data-act="cat-apply" data-c="${esc(c.slug)}">Aplicar</button><button class="del sm" data-act="cat-clear" data-c="${esc(c.slug)}">Quitar</button></div>
+${ps.map(p=>`<div class="row" style="margin-top:8px"><div class="th">${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:""}</div><div class="nm"><b>${esc(p.name)}</b><small>${priceHtml(p)}${iAct(p)&&p.discount_ends?" · termina "+fmt(p.discount_ends):""}</small></div>
+<div class="ctl" data-scope="p" style="margin:0"><input type="number" min="1" max="90" placeholder="%" data-f="pct" value="${iAct(p)?+p.discount_pct:""}"><input type="datetime-local" data-f="end" value="${iAct(p)?loc(p.discount_ends):""}"><div class="chips">${chipsHtml()}</div><button class="ok sm" data-act="p-apply" data-id="${p.id}">Aplicar</button><button class="del sm" data-act="p-clear" data-id="${p.id}">Quitar</button></div></div>`).join("")}
+</div></details>`}).join("")}
+const openCats=()=>$$("#pgroups details[open]").map(d=>d.dataset.cat);
+async function after(t){const o=openCats();await loadAll();$$("#pgroups details").forEach(d=>d.open=o.includes(d.dataset.cat));msg(t)}
+$("#t-promo").onclick=async e=>{const b=e.target;
+if(b.dataset.chip!==undefined){const i=b.closest(".ctl").querySelector("input[type=datetime-local]");i.value=chipEnd(+b.dataset.chip);return}
+const a=b.dataset.act;if(!a)return;const ctl=b.closest(".ctl"),P=ctl.querySelector("[data-f=pct]")||$("#gpct"),E=ctl.querySelector("[data-f=end]")||$("#gend"),k=+P.value,end=iso(E.value);
+const chk=()=>{if(!(k>0&&k<=90)){msg("Escribe un descuento entre 1 y 90 %",1);return false}if(end&&new Date(end)<=new Date()){msg("La fecha de fin ya pasó",1);return false}return true};
+if(a=="g-apply"){if(!chk())return;if(await up([{key:"g_disc_pct",value:String(k)},{key:"g_disc_ends",value:end||""},{key:"g_disc_label",value:$("#glabel").value.trim()||"Oferta especial"}]))after("Descuento global activado")}
+if(a=="g-clear"){if(await up([{key:"g_disc_pct",value:"0"},{key:"g_disc_ends",value:""}]))after("Descuento global quitado")}
+if(a=="cat-apply"){if(!chk())return;const{error}=await sb.from("products").update({discount_pct:k,discount_ends:end}).eq("category",b.dataset.c);if(error)return msg(error.message,1);after("Descuento aplicado a la categoría")}
+if(a=="cat-clear"){const{error}=await sb.from("products").update({discount_pct:0,discount_ends:null}).eq("category",b.dataset.c);if(error)return msg(error.message,1);after("Descuentos quitados de la categoría")}
+if(a=="p-apply"){if(!chk())return;const{error}=await sb.from("products").update({discount_pct:k,discount_ends:end}).eq("id",b.dataset.id);if(error)return msg(error.message,1);after("Descuento aplicado")}
+if(a=="p-clear"){const{error}=await sb.from("products").update({discount_pct:0,discount_ends:null}).eq("id",b.dataset.id);if(error)return msg(error.message,1);after("Descuento quitado")}};
 
-$("#wasave").onclick=async()=>{const v=$("#wa").value.replace(/\D/g,"");if(v.length<9)return msg("Escribe el número con código de país, ej. 51933431802",1);const{error}=await sb.from("settings").upsert({key:"whatsapp",value:v});msg(error?error.message:"WhatsApp actualizado",!!error)};
+/* ---------- BANNER ---------- */
+function rBan(){const s=+set.carousel_seconds||5;$("#cspd").value=s;$("#cspdv").textContent=s+" s";
+$("#blist").innerHTML=banners.map((b,i)=>`<div class="card"><div class="in bn" data-b="${b.id}" style="border:0"><img src="${esc(b.image_url)}" alt="">
+<div><div class="ctl" style="margin-top:0"><input data-bf="title" value="${esc(b.title||"")}" placeholder="Título" style="flex:1;min-width:160px"><select data-bf="link" style="width:auto">${[["#tienda","Lleva a la tienda"],["#personalizados","Lleva a Personalizados"],["#historia","Lleva a Historia"],["#talleres","Lleva a Talleres"]].map(([v,t])=>`<option value="${v}" ${b.link==v?"selected":""}>${t}</option>`).join("")}</select></div>
+<div class="ctl"><label class="inl"><input type="checkbox" data-bf="active" ${b.active?"checked":""}> Visible</label><label class="inl">Orden <input type="number" data-bf="sort" value="${b.sort}" style="width:70px"></label></div>
+<div class="ctl"><label class="inl">Desde <input type="datetime-local" data-bf="starts_at" value="${loc(b.starts_at)}"></label><label class="inl">Hasta <input type="datetime-local" data-bf="ends_at" value="${loc(b.ends_at)}"></label></div>
+<div class="ctl"><button class="del sm" data-bdel="${b.id}">Eliminar imagen</button></div></div></div></div>`).join("")||"<p>Aún no hay imágenes en el carrusel.</p>"}
+$("#cspd").oninput=e=>$("#cspdv").textContent=e.target.value+" s";
+$("#cspdsave").onclick=async()=>{if(await up([{key:"carousel_seconds",value:$("#cspd").value}]))msg("Velocidad guardada")};
+$("#blist").onchange=async e=>{const t=e.target,f=t.dataset.bf,id=t.closest("[data-b]")?.dataset.b;if(!f)return;
+let v=t.type=="checkbox"?t.checked:t.type=="number"?+t.value:t.type=="datetime-local"?iso(t.value):t.value;
+const{error}=await sb.from("banners").update({[f]:v}).eq("id",id);msg(error?error.message:"Guardado",!!error);if(!error)Object.assign(banners.find(b=>b.id==id),{[f]:v})};
+$("#blist").onclick=async e=>{const id=e.target.dataset.bdel;if(!id||!confirm("¿Eliminar esta imagen del carrusel?"))return;const{error}=await sb.from("banners").delete().eq("id",id);if(error)return msg(error.message,1);msg("Eliminada");loadAll()};
+$("#bnadd").onclick=async()=>{const file=$("#bnfile").files[0];if(!file)return msg("Elige una imagen",1);$("#bnadd").disabled=true;
+try{const url=await upload(file,1800,"banners/");const{error}=await sb.from("banners").insert({image_url:url,title:$("#bntitle").value.trim(),sort:(banners.reduce((m,b)=>Math.max(m,b.sort),0)+1)});if(error)throw error;$("#bnfile").value=$("#bntitle").value="";msg("Imagen agregada al carrusel");await loadAll()}catch(x){msg(x.message,1)}$("#bnadd").disabled=false};
+
+/* ---------- PEDIDOS ---------- */
+let orders=[];
+async function rOrd(){const{data,error}=await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(300);if(error)return msg(error.message,1);orders=data||[];paintOrd()}
+function paintOrd(){const s=$("#os").value;
+$("#olist").innerHTML=orders.filter(o=>!s||o.status==s).map(o=>`<div class="row ord"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(o.code)}</b><span>${new Date(o.created_at).toLocaleString("es-PE")}</span><b>${S(o.total)}</b></div>${o.customer?`<div>Cliente: ${esc(o.customer)}</div>`:""}<ul>${o.items.map(i=>`<li>${i.q} × ${esc(i.name)} (${S(i.price)}${i.pct>0?` · -${+i.pct}% sobre ${S(i.list)}`:""})</li>`).join("")}</ul>${o.note?`<div>Notas: ${esc(o.note)}</div>`:""}<select data-o="${o.id}" style="width:auto;margin-top:6px">${["nuevo","confirmado","entregado","cancelado"].map(s=>`<option ${s==o.status?"selected":""}>${s}</option>`).join("")}</select></div>`).join("")||"<p>No hay pedidos.</p>"}
+$("#os").onchange=paintOrd;$("#rel").onclick=rOrd;
+$("#olist").onchange=async e=>{if(!e.target.dataset.o)return;const{error}=await sb.from("orders").update({status:e.target.value}).eq("id",e.target.dataset.o);msg(error?error.message:"Estado actualizado",!!error);if(!error)orders.find(o=>o.id==e.target.dataset.o).status=e.target.value};
+$("#csv").onclick=()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const rows=[["codigo","fecha","cliente","estado","total","detalle","notas"]].concat(orders.map(o=>[o.code,o.created_at,o.customer,o.status,o.total,o.items.map(i=>i.q+"x "+i.name).join(" | "),o.note]));
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}));a.download="pedidos-yoorbelle.csv";a.click()};
+
+/* ---------- AJUSTES ---------- */
+$("#wasave").onclick=async()=>{const v=$("#wa").value.replace(/\D/g,"");if(v.length<9)return msg("Escribe el número con código de país, ej. 51933431802",1);if(await up([{key:"whatsapp",value:v}]))msg("WhatsApp actualizado")};
 function rCats(){$("#clist").innerHTML=cats.map(c=>`<div class="row"><b style="width:110px">${esc(c.slug)}</b><input value="${esc(c.label)}" data-s="${esc(c.slug)}" style="flex:1"><button class="del" data-x="${esc(c.slug)}">Eliminar</button></div>`).join("")}
 $("#clist").onchange=async e=>{if(!e.target.dataset.s)return;const{error}=await sb.from("categories").update({label:e.target.value.trim()}).eq("slug",e.target.dataset.s);msg(error?error.message:"Categoría actualizada",!!error)};
 $("#clist").onclick=async e=>{const s=e.target.dataset.x;if(!s||!confirm("¿Eliminar la categoría? Solo se puede si no tiene productos."))return;const{error}=await sb.from("categories").delete().eq("slug",s);if(error)return msg("No se pudo: la categoría aún tiene productos.",1);loadAll()};
