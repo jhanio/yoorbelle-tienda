@@ -200,7 +200,7 @@ sent=new Set(sends.filter(x=>x.campaign_id==OC.id).map(x=>x.customer_id));
 const L=A.filter(s=>!q||(s.c.name+" "+s.c.phone).toLowerCase().includes(q));
 $("#ocnt").textContent=L.length+" clientes";
 $("#orcp").innerHTML=L.map(s=>`<div class="row" style="padding:6px 8px;margin-bottom:4px"><div class="nm"><b>${esc(s.c.name||"Sin nombre")}</b><small>${phShow(s.c.phone)}${s.buy?" · "+s.buy+" compras":""}</small></div>${sent.has(s.c.id)?'<span class="badge g">✓ enviado</span>':""}<button class="ok sm" data-snd="${s.c.id}">${sent.has(s.c.id)?"Reenviar":"Enviar"}</button></div>`).join("")||"<p>No hay clientes en este grupo todavía.</p>";
-$("#ocamps").innerHTML=camps.map(c=>`<div class="row"><div class="nm"><b>${esc(c.title)}</b><small>${fmt(c.created_at)} · ${sends.filter(x=>x.campaign_id==c.id).length} enviados</small></div><button class="sm" data-cu="${c.id}">Usar</button><button class="del sm" data-cx="${c.id}">Eliminar</button></div>`).join("")||"<p>Aún no guardaste ofertas.</p>"}
+$("#ocamps").innerHTML=camps.map(c=>`<div class="row"><input type="checkbox" data-sc="${c.id}" ${selC.has(c.id)?"checked":""} style="width:auto"><div class="nm"><b>${esc(c.title)}</b><small>${fmt(c.created_at)} · ${sends.filter(x=>x.campaign_id==c.id).length} enviados</small></div><button class="sm" data-cu="${c.id}">Usar</button><button class="del sm" data-cx="${c.id}">Eliminar</button></div>`).join("")||"<p>Aún no guardaste ofertas.</p>"}
 ["ob","olk","oprod","ourl"].forEach(i=>$("#"+i).addEventListener("input",()=>{rOfe()}));
 ["oseg","orq"].forEach(i=>$("#"+i).addEventListener("input",rOfe));
 $("#oimg").onchange=async()=>{const f=$("#oimg").files[0];if(!f)return;try{msg("Subiendo imagen…");OC.img=await upload(f,1200,"ofertas/");msg("Imagen lista");rOfe()}catch(x){msg(x.message,1)}};
@@ -289,15 +289,16 @@ if(a=="p-apply"){if(!chk())return;const{error}=await sb.from("products").update(
 if(a=="p-clear"){const{error}=await sb.from("products").update({discount_pct:0,discount_ends:null}).eq("id",b.dataset.id);if(error)return msg(error.message,1);after("Descuento quitado")}};
 
 /* ---------- BANNER ---------- */
-function rBan(){const s=+set.carousel_seconds||5;$("#cspd").value=s;$("#cspdv").textContent=s+" s";
-$("#blist").innerHTML=banners.map((b,i)=>`<div class="card"><div class="in bn" data-b="${b.id}" style="border:0"><img src="${esc(b.image_url)}" alt="">
+const selB=new Set(),selC=new Set();
+function rBan(){selB.forEach(i=>{if(!banners.find(b=>b.id==i))selB.delete(i)});$("#bsc").textContent=selB.size+" seleccionadas";$("#bsall").checked=banners.length>0&&selB.size==banners.length;const s=+set.carousel_seconds||5;$("#cspd").value=s;$("#cspdv").textContent=s+" s";
+$("#blist").innerHTML=banners.map((b,i)=>`<div class="card"><div class="in bn" data-b="${b.id}" style="border:0"><input type="checkbox" class="bsl" data-sb="${b.id}" ${selB.has(b.id)?"checked":""} style="width:22px;height:22px;position:absolute;margin:6px;z-index:2"><img src="${esc(b.image_url)}" alt="">
 <div><div class="ctl" style="margin-top:0"><input data-bf="title" value="${esc(b.title||"")}" placeholder="Título" style="flex:1;min-width:160px"><select data-bf="link" style="width:auto">${[["#tienda","Lleva a la tienda"],["#personalizados","Lleva a Personalizados"],["#historia","Lleva a Historia"],["#talleres","Lleva a Talleres"]].map(([v,t])=>`<option value="${v}" ${b.link==v?"selected":""}>${t}</option>`).join("")}</select></div>
 <div class="ctl"><label class="inl"><input type="checkbox" data-bf="active" ${b.active?"checked":""}> Visible</label><label class="inl">Orden <input type="number" data-bf="sort" value="${b.sort}" style="width:70px"></label></div>
 <div class="ctl"><label class="inl">Desde <input type="datetime-local" data-bf="starts_at" value="${loc(b.starts_at)}"></label><label class="inl">Hasta <input type="datetime-local" data-bf="ends_at" value="${loc(b.ends_at)}"></label></div>
 <div class="ctl"><button class="del sm" data-bdel="${b.id}">Eliminar imagen</button></div></div></div></div>`).join("")||"<p>Aún no hay imágenes en el carrusel.</p>"}
 $("#cspd").oninput=e=>$("#cspdv").textContent=e.target.value+" s";
 $("#cspdsave").onclick=async()=>{if(await up([{key:"carousel_seconds",value:$("#cspd").value}]))msg("Velocidad guardada")};
-$("#blist").onchange=async e=>{const t=e.target,f=t.dataset.bf,id=t.closest("[data-b]")?.dataset.b;if(!f)return;
+$("#blist").onchange=async e=>{if(e.target.dataset.sb){e.target.checked?selB.add(e.target.dataset.sb):selB.delete(e.target.dataset.sb);$("#bsc").textContent=selB.size+" seleccionadas";$("#bsall").checked=selB.size==banners.length;return}const t=e.target,f=t.dataset.bf,id=t.closest("[data-b]")?.dataset.b;if(!f)return;
 let v=t.type=="checkbox"?t.checked:t.type=="number"?+t.value:t.type=="datetime-local"?iso(t.value):t.value;
 const{error}=await sb.from("banners").update({[f]:v}).eq("id",id);msg(error?error.message:"Guardado",!!error);if(!error)Object.assign(banners.find(b=>b.id==id),{[f]:v})};
 $("#blist").onclick=async e=>{const id=e.target.dataset.bdel;if(!id||!confirm("¿Eliminar esta imagen del carrusel?"))return;const{error}=await sb.from("banners").delete().eq("id",id);if(error)return msg(error.message,1);msg("Eliminada");loadAll()};
@@ -349,3 +350,12 @@ for(const [id,r] of Object.entries(ED)){if("name" in r&&!String(r.name).trim())r
 $("#esave").disabled=true;let ok=0;
 for(const [id,r] of Object.entries(ED)){const row={...r};if("discount_pct" in row&&!row.discount_pct)row.discount_ends=null;if("name" in row)row.name=row.name.trim();const{error}=await sb.from("products").update(row).eq("id",id);if(error){msg(error.message,1);break}ok++}
 $("#esave").disabled=false;ED={};msg(ok+" producto(s) guardados");EM=true;await loadAll();eBar()};
+
+$("#bsall").onchange=e=>{banners.forEach(b=>e.target.checked?selB.add(b.id):selB.delete(b.id));rBan()};
+$("#bbar").onclick=async e=>{const a=e.target.dataset.bb;if(!a)return;const ids=[...selB];if(!ids.length)return msg("Marca primero las imágenes",1);
+if(a=="del"){if(!confirm("¿Eliminar "+ids.length+" imagen(es) del carrusel? No se puede deshacer."))return;const{error}=await sb.from("banners").delete().in("id",ids);if(error)return msg(error.message,1);selB.clear();msg(ids.length+" eliminadas");return loadAll()}
+const{error}=await sb.from("banners").update({active:a=="show"}).in("id",ids);if(error)return msg(error.message,1);msg("Listo");loadAll()};
+/* ofertas guardadas: marcar y borrar */
+$("#ocamps").addEventListener("change",e=>{if(e.target.dataset.sc){e.target.checked?selC.add(e.target.dataset.sc):selC.delete(e.target.dataset.sc)}});
+$("#casl").onchange=e=>{$$("#ocamps [data-sc]").forEach(c=>{c.checked=e.target.checked;e.target.checked?selC.add(c.dataset.sc):selC.delete(c.dataset.sc)})};
+$("#cadel").onclick=async()=>{const ids=[...selC];if(!ids.length)return msg("Marca primero las ofertas",1);if(!confirm("¿Eliminar "+ids.length+" oferta(s) guardadas?"))return;const{error}=await sb.from("campaigns").delete().in("id",ids);if(error)return msg(error.message,1);selC.clear();loadAll()};

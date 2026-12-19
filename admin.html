@@ -33,7 +33,7 @@ dialog label{display:block;font-weight:600;margin-top:10px}.g2{display:grid;grid
 #prev{max-height:110px;margin-top:8px;border-radius:6px}
 #msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;z-index:99}
 .ord{display:block}.ord ul{margin:6px 0;padding-left:20px}[hidden]{display:none!important}
-.bn{display:grid;grid-template-columns:240px 1fr;gap:14px}.bn img{width:100%;border-radius:8px;aspect-ratio:3/1;object-fit:cover;background:var(--line)}
+.bn{position:relative;display:grid;grid-template-columns:240px 1fr;gap:14px}.bn img{width:100%;border-radius:8px;aspect-ratio:3/1;object-fit:cover;background:var(--line)}
 .hint{color:var(--mute);font-size:13px;margin:4px 0 0}
 .pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.pill{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 13px;font-weight:600;font-size:13px}.pill.on{background:var(--azab);color:var(--ocre)}
 .pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.pipe button{text-align:left;border-radius:14px;padding:14px 16px;border-width:2px;background:#fff}.pipe b{display:block;font-size:26px;line-height:1.1}.pipe span{font-size:13px;color:var(--mute)}.pipe button:after{content:"→";float:right;color:var(--mute)}
@@ -108,6 +108,7 @@ dialog label{display:block;font-weight:600;margin-top:10px}.g2{display:grid;grid
 <details class="card" open><summary>➕ Agregar imagen al carrusel</summary><div class="in">
 <div class="ctl"><input id="bnfile" type="file" accept="image/*" multiple style="width:auto"><input id="bntitle" placeholder="Título (opcional, para accesibilidad)" style="flex:1;min-width:200px"><button class="p" id="bnadd">Subir</button></div>
 <p class="hint">Recomendado: imagen horizontal 3:1 (ej. 2100 × 700 px). Puedes programar fechas de inicio y fin en cada imagen.</p></div></details>
+<div class="row" id="bbar" style="background:#fff8e8"><label><input type="checkbox" id="bsall"> Seleccionar todas</label><b id="bsc">0 seleccionadas</b><button class="sm" data-bb="show">Mostrar</button><button class="sm" data-bb="hide">Ocultar</button><button class="sm del" data-bb="del">🗑 Eliminar marcadas</button></div>
 <div id="blist"></div>
 </div>
 
@@ -139,7 +140,7 @@ dialog label{display:block;font-weight:600;margin-top:10px}.g2{display:grid;grid
 <div class="bar" style="margin-top:10px"><select id="oseg" style="max-width:260px"><option value="">Todos mis clientes</option><option value="comp">Ya compraron</option><option value="preg">Solo preguntaron / cotizaron</option><option value="inact">Inactivos (+30 días)</option></select><input id="orq" placeholder="Buscar…"><button class="ok" id="onext">Enviar al siguiente ▶</button></div>
 <p class="hint">Se abre WhatsApp con el mensaje ya escrito para cada cliente; tú solo pulsas enviar. Quienes marcaste "No quiero ofertas" no aparecen.</p>
 <div id="orcp"></div></div></details>
-<details class="card"><summary>🗂️ Ofertas guardadas</summary><div class="in" id="ocamps"></div></details>
+<details class="card"><summary>🗂️ Ofertas guardadas</summary><div class="in"><div class="ctl"><label class="inl"><input type="checkbox" id="casl"> Seleccionar todas</label><button class="sm del" id="cadel">🗑 Eliminar marcadas</button></div><div id="ocamps"></div></div></details>
 </div>
 
 <!-- AJUSTES -->
