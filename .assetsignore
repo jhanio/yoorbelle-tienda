@@ -1,0 +1,7 @@
+supabase
+README.md
+*.bat
+wrangler.jsonc
+.assetsignore
+.git
+node_modules
