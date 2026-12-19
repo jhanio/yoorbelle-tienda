@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yoorbelle Perú | Aretes y souvenirs afroperuanos pintados a mano</title>
+<meta name="description" content="Aretes de madera pintados a mano, imanes, pines y souvenirs que celebran la herencia afrodescendiente de la costa peruana. Arma tu pedido y envíalo por WhatsApp.">
+<meta name="theme-color" content="#14100E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#241510;--paper:#FBF6EE;--cream:#F3EADB;--azab:#14100E;--ocre:#E8A21A;--cumbe:#C8312B;--selva:#2E8B3A;--nar:#F26A1B;--tierra:#7A3F12;--line:#E6D8C4;--mute:#6E5446;
+--head:"Playfair Display",Georgia,serif;--body:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.22,.8,.2,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--nar);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.band{height:6px;background:linear-gradient(90deg,var(--selva) 0 25%,var(--ocre) 0 50%,var(--nar) 0 75%,var(--cumbe) 0)}
+.eyebrow{font:600 12px var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--nar);margin:0 0 14px}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,52px)}
+em{font-style:italic;font-weight:600;color:var(--ocre)}
+.lead{color:var(--mute);max-width:40em;margin:16px 0 0;font-size:17px}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .35s var(--ease),box-shadow .35s,padding .35s;color:#fff}
+header.solid{background:rgba(20,16,14,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;transition:padding .35s}
+header.solid .top{padding:10px 0}
+.logo{font:800 26px var(--head);text-decoration:none;color:var(--ocre);letter-spacing:.01em}
+.logo small{display:block;font:500 10px var(--body);color:#d9c7b4;letter-spacing:.2em;text-transform:uppercase;margin-top:1px}
+nav{display:flex;gap:2px}
+nav a{padding:8px 14px;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;transition:background .2s}
+nav a:hover{background:rgba(255,255,255,.12)}
+.cartbtn{background:var(--ocre);color:var(--azab);border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center;transition:transform .2s var(--ease)}
+.cartbtn:hover{transform:translateY(-2px)}
+.cartbtn b{background:var(--azab);color:var(--ocre);border-radius:999px;min-width:22px;text-align:center;font-size:12px;padding:1px 7px}
+/* hero */
+.hero{position:relative;background:radial-gradient(1200px 600px at 78% 30%,#2b1d17 0,var(--azab) 62%);color:var(--paper);min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative;z-index:2}
+h1{font-size:clamp(40px,6.4vw,84px);line-height:1.02}
+.hero p.sub{font-size:18px;max-width:30em;color:#e8dacb;margin:22px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--ocre);background:var(--ocre);color:var(--azab);padding:14px 26px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.04em;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s,background .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.btn.alt{background:transparent;color:inherit;border-color:rgba(255,255,255,.55)}
+.btn.sel{background:var(--selva);border-color:var(--selva);color:#fff}
+.stage{position:relative;aspect-ratio:1/1.05;max-width:520px;margin-left:auto;width:100%}
+.ring{position:absolute;inset:6% 4% 10% 12%;border-radius:50%;overflow:hidden;border:10px solid var(--ocre);box-shadow:0 0 0 10px var(--cumbe),0 40px 80px rgba(0,0,0,.5)}
+.ring img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.float{position:absolute;width:30%;aspect-ratio:1;border-radius:18px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.45);border:4px solid var(--paper);will-change:transform}
+.float img{width:100%;height:100%;object-fit:cover}
+.f1{left:0;top:2%}.f2{right:-2%;bottom:20%;width:34%}.f3{left:8%;bottom:0;width:26%}
+.scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.45);border-radius:14px;z-index:2}
+.scroll:after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--ocre);animation:dot 1.8s infinite}
+@keyframes dot{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+/* marquee */
+.marq{background:var(--ocre);color:var(--azab);overflow:hidden;white-space:nowrap;padding:14px 0;font:700 13px var(--body);letter-spacing:.22em;text-transform:uppercase}
+.marq div{display:inline-block;animation:mv 38s linear infinite}
+.marq span{margin:0 28px}.marq span:after{content:"✦";margin-left:56px;color:var(--cumbe)}
+@keyframes mv{to{transform:translateX(-50%)}}
+/* shop */
+section{padding:96px 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0;position:sticky;top:58px;z-index:10;background:linear-gradient(var(--paper) 82%,transparent);scrollbar-width:none;margin-top:26px}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:9px 20px;font-weight:600;font-size:13px;white-space:nowrap;transition:all .2s}
+.chip:hover{background:var(--cream)}
+.chip[aria-pressed=true]{background:var(--azab);color:var(--ocre);border-color:var(--azab)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px;margin-top:14px}
+.card{display:flex;flex-direction:column;background:transparent;opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.card.in{opacity:1;transform:none}
+.pic{aspect-ratio:1;background:#fff;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(60,30,10,.07);transition:box-shadow .4s,transform .5s var(--ease)}
+.card:hover .pic{box-shadow:0 18px 44px rgba(60,30,10,.18);transform:translateY(-4px)}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover .pic img{transform:scale(1.06)}
+.m{width:100%;height:100%}
+.m0{background:repeating-linear-gradient(135deg,var(--ocre) 0 16px,var(--azab) 16px 32px,var(--cumbe) 32px 48px)}
+.m1{background:repeating-conic-gradient(var(--selva) 0 12deg,var(--azab) 0 24deg,var(--cumbe) 0 36deg,var(--azab) 0 48deg)}
+.m2{background:radial-gradient(circle,var(--ocre) 0 22%,transparent 24%) 0 0/38px 38px,var(--tierra)}
+.m3{background:linear-gradient(45deg,var(--nar) 25%,transparent 0 75%,var(--nar) 0) 0 0/44px 44px,linear-gradient(45deg,var(--nar) 25%,transparent 0 75%,var(--nar) 0) 22px 22px/44px 44px,var(--cumbe)}
+.m4{background:conic-gradient(var(--selva) 0 25%,var(--ocre) 0 50%,var(--nar) 0 75%,var(--cumbe) 0)}
+.m5{background:repeating-linear-gradient(90deg,var(--azab) 0 12px,var(--paper) 0 24px)}
+.info{padding:14px 4px 0;display:flex;flex-direction:column;gap:2px;flex:1}
+.info h3{font:700 19px var(--head);line-height:1.25}.info small{color:var(--mute);font-size:13px;line-height:1.4}
+.buy{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font:700 18px var(--body);color:var(--tierra)}
+.add{background:var(--azab);color:var(--ocre);border:0;border-radius:999px;padding:10px 20px;font-weight:700;font-size:13px;letter-spacing:.04em;transition:transform .2s var(--ease),background .2s}
+.add:hover{transform:scale(1.06);background:var(--tierra);color:#fff}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--azab);border-radius:999px;overflow:hidden}
+.step button{width:36px;height:36px;border:0;background:transparent;font-size:20px;font-weight:700}
+.step button:hover{background:var(--cream)}.step span{min-width:28px;text-align:center;font-weight:700}
+/* dark sections */
+.dark{background:var(--azab);color:var(--paper)}.dark h2{color:var(--paper)}.dark .lead{color:#d9c7b4}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin-top:44px}
+.fab{border-radius:22px;overflow:hidden;background:#1f1713;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;transition:transform .5s var(--ease),border-color .3s}
+.fab:hover{transform:translateY(-6px);border-color:var(--ocre)}
+.fab .im{aspect-ratio:4/3;overflow:hidden}.fab img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.fab:hover img{transform:scale(1.07)}
+.fab div.tx{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.fab h3{font-size:24px;color:var(--ocre)}.fab p{margin:0;color:#d9c7b4;font-size:15px}
+.fab .btn{margin-top:auto;align-self:flex-start}
+/* history */
+.hist{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.hist .ph{position:relative}.hist .ph img{border-radius:240px 240px 24px 24px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 60px rgba(60,30,10,.25)}
+.hist .ph:before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:2px solid var(--ocre);border-radius:250px 250px 30px 30px;z-index:-1}
+blockquote{margin:22px 0;font:italic 600 clamp(24px,3vw,36px)/1.25 var(--head);color:var(--tierra);border-left:5px solid var(--cumbe);padding-left:22px}
+.vals{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.vals span{background:var(--cream);border-radius:999px;padding:8px 18px;font-weight:600;font-size:13px;color:var(--tierra)}
+/* talleres */
+.tal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin:44px 0 34px}
+.tal div{border-top:3px solid var(--c);padding:22px 4px 0}
+.tal b{display:block;font:800 54px var(--head);color:var(--c);line-height:1;margin-bottom:10px;opacity:.9}
+.tal h3{font-size:22px;margin-bottom:8px}.tal p{margin:0;color:#d9c7b4;font-size:15px}
+/* cta */
+.big{text-align:center;background:linear-gradient(135deg,var(--cumbe),var(--nar));color:#fff}
+.big h2{color:#fff;max-width:14em;margin:0 auto}.big p{max-width:34em;margin:18px auto 30px;color:#fff3e6;font-size:18px}
+.big .btn{background:#fff;color:var(--cumbe);border-color:#fff}
+footer{background:var(--azab);color:#d9c7b4;padding:54px 0 120px;font-size:14px}
+.fcols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:26px}
+footer a{color:var(--ocre);margin-right:18px;text-decoration:none;font-weight:600}footer strong{color:var(--paper);font:800 22px var(--head)}
+/* drawer */
+#ov{position:fixed;inset:0;background:rgba(20,16,14,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--paper);z-index:60;transform:translateX(105%);transition:transform .45s var(--ease);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.3)}
+body.open #ov{opacity:1;pointer-events:auto}body.open #drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;background:var(--azab);color:var(--ocre)}
+.dh h2{font-size:26px;color:inherit}.dh button{background:none;border:0;color:var(--paper);font-size:32px;line-height:1}
+.dl{flex:1;overflow:auto;padding:8px 22px;overscroll-behavior:contain}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row b{font-weight:600}.row .rm{background:none;border:0;color:var(--cumbe);text-decoration:underline;padding:0;justify-self:start;font-size:13px}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+.df{padding:16px 22px 22px;border-top:4px solid var(--ocre);background:#fff}
+.df input,.df textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;margin-bottom:8px;background:var(--paper)}
+.tot{display:flex;justify-content:space-between;font:800 24px var(--head);margin:4px 0 14px}
+.df .btn{width:100%}.df .btn:disabled{opacity:.5;transform:none;box-shadow:none;cursor:not-allowed}
+details{margin-top:12px;font-size:14px}details summary{cursor:pointer;font-weight:600}
+.ord{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.ord button{border:1.5px solid var(--azab);background:none;border-radius:999px;padding:4px 12px;font-weight:600;font-size:12px}
+#bar{position:fixed;left:14px;right:14px;bottom:14px;z-index:25;display:none;justify-content:space-between;align-items:center;gap:12px;background:var(--selva);color:#fff;border:0;border-radius:999px;padding:16px 26px;font-weight:700;font-size:16px;box-shadow:0 12px 36px rgba(0,0,0,.35);max-width:560px;margin:0 auto;animation:up .5s var(--ease)}
+#bar.on{display:flex}@keyframes up{from{transform:translateY(80px);opacity:0}}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.stage{margin:0 auto;order:-1;max-width:340px}.hero{padding-top:100px}nav{display:none}.hist{grid-template-columns:1fr;gap:40px}section{padding:68px 0}.chips{top:54px}.grid{grid-template-columns:repeat(2,1fr);gap:22px 14px}.info h3{font-size:16px}.scroll{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv,.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd">
+<div class="wrap top">
+<a class="logo" href="#top">Yoorbelle<small>Cultura afro costera</small></a>
+<nav aria-label="Secciones"><a href="#tienda">Tienda</a><a href="#personalizados">Personalizados</a><a href="#historia">Historia</a><a href="#talleres">Talleres</a></nav>
+<button class="cartbtn" id="open" aria-label="Ver mi pedido">Mi pedido <b id="cnt">0</b></button>
+</div>
+</header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<p class="eyebrow">Hecho a mano en el Perú</p>
+<h1>La herencia afro costera, <em>en tus manos</em></h1>
+<p class="sub">Aretes de madera pintados a mano, imanes, pines y souvenirs con identidad. Orgullo cultural, fuerza femenina y raíces que se lucen.</p>
+<div class="cta"><a class="btn" href="#tienda">Ver la colección</a><a class="btn alt" data-q="Hola Yoorbelle, quisiera más información de sus productos.">Escribir por WhatsApp</a></div>
+</div>
+<div class="stage">
+<div class="ring"><img src="img/hero.jpg" alt="Mujer con trenzas luciendo un arete de madera amarillo que dice Afro Peru Urban"></div>
+<div class="float f1" data-s=".06"><img src="img/esc.jpg" alt="Aretes Escudo Africano"></div>
+<div class="float f2" data-s="-.05"><img src="img/col.jpg" alt="Aretes Colibrí dorado"></div>
+<div class="float f3" data-s=".09"><img src="img/dwe.jpg" alt="Aretes Dwen"></div>
+</div>
+</div><i class="scroll" aria-hidden="true"></i></div>
+<div class="band"></div>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="tienda"><div class="wrap">
+<div class="head rv"><div><p class="eyebrow">La colección</p><h2>Elige tus piezas</h2></div>
+<p class="lead" style="margin:0;max-width:26em">Toca “Agregar”, ajusta cantidades y envía tu pedido por WhatsApp. Te confirmamos disponibilidad y envío.</p></div>
+<div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="personalizados" class="dark"><div class="wrap">
+<div class="rv"><p class="eyebrow">Diseño y fabricación personalizada</p><h2>Tu idea, <em>pintada a mano</em></h2>
+<p class="lead">Aretes personalizados desde S/ 50.00 el par. Trabajamos desde tu diseño, logo o dibujo, con tu medida y tus colores. Precio por mayor a partir de 6 pares.</p></div>
+<div class="svc">
+<article class="fab rv"><div class="im"><img src="img/hero.jpg" alt="Arete personalizado Afro Peru Urban" loading="lazy" style="object-position:60% 60%"></div><div class="tx"><h3>Aretes personalizados</h3><p>Tu logo, frase o ilustración convertidos en piezas únicas de madera.</p><a class="btn" data-q="Hola Yoorbelle, quiero cotizar aretes personalizados. Mi idea es:">Cotizar aretes</a></div></article>
+<article class="fab rv"><div class="im"><img src="img/pin.jpg" alt="Pines de madera pintados con un árbol y siluetas" loading="lazy"></div><div class="tx"><h3>Merch y regalos corporativos</h3><p>Productos exclusivos para empresas, ONGs, instituciones y municipalidades.</p><a class="btn" data-q="Hola Yoorbelle, quiero cotizar merch o regalos corporativos.">Solicitar cotización</a></div></article>
+<article class="fab rv"><div class="im"><img src="img/par.jpg" alt="Souvenirs de madera con máscara paracas pintada" loading="lazy"></div><div class="tx"><h3>Souvenirs turísticos</h3><p>Colecciones para museos, hoteles, tiendas temáticas, cafeterías y proyectos culturales.</p><a class="btn" data-q="Hola Yoorbelle, quiero cotizar una colección de souvenirs turísticos.">Solicitar cotización</a></div></article>
+</div>
+</div></section>
+
+<section id="historia"><div class="wrap hist">
+<div class="ph rv"><img src="img/esc.jpg" alt="Aretes Escudo Africano de madera pintada a mano" loading="lazy"></div>
+<div class="rv"><p class="eyebrow">Nuestra historia</p><h2>Hecho con memoria</h2>
+<blockquote>Amor a primera vista, y mis aretes siendo protagonistas.</blockquote>
+<p class="lead" style="margin-top:0">Yoorbelle es una marca de diseño y fabricación de artesanías, moda y souvenirs con identidad. Cada arete es de madera, pintado a mano con acrílico y protegido con barniz; las asas y los postes son de acero. Cada pieza lleva la memoria afroperuana de la costa: música, personajes, símbolos y oficios.</p>
+<div class="vals"><span>Pintado a mano</span><span>Madera, acrílico y barniz</span><span>Compra peruano</span><span>Pedido directo por WhatsApp</span></div></div>
+</div></section>
+
+<section id="talleres" class="dark"><div class="wrap">
+<div class="rv"><p class="eyebrow">Aprende con nosotros</p><h2>Cursos y <em>talleres</em></h2></div>
+<div class="tal">
+<div class="rv" style="--c:var(--ocre)"><b>01</b><h3>Talleres de arte y personalización</h3><p>Sorprende a tus invitadas, invitados o colaboradores con talleres vivenciales.</p></div>
+<div class="rv" style="--c:var(--selva)"><b>02</b><h3>Cursos de fabricación digital</h3><p>Aprende los pasos para materializar tus ideas y obtener tus propios productos.</p></div>
+<div class="rv" style="--c:var(--cumbe)"><b>03</b><h3>Cursos de emprendimiento</h3><p>Aprende a poner en valor y vender tus propios productos.</p></div>
+</div>
+<a class="btn" data-q="Hola Yoorbelle, quiero agendar una reunión virtual sobre cursos y talleres.">Agenda una reunión virtual</a>
+</div></section>
+
+<section class="big"><div class="wrap rv"><h2>Compra peruano. Cómprale al Perú.</h2><p>Cuéntanos qué te gustó y te ayudamos a elegir, personalizar y enviar tu pedido.</p><a class="btn" data-q="Hola Yoorbelle, quisiera más información.">Hablemos por WhatsApp</a></div></section>
+</main>
+
+<footer><div class="band" style="margin:-54px 0 40px"></div><div class="wrap fcols">
+<div><strong>Yoorbelle Perú</strong><p>Diseño y fabricación · Cultura Afro Costera</p></div>
+<div><p>WhatsApp 933 431 802<br>yoorbelle.peru@gmail.com</p><p><a href="https://www.instagram.com/yoorbelle.aretes_souvenirs/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@yoorbelle.personalizados" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/yoorbelle.peru/" target="_blank" rel="noopener">Facebook</a></p></div>
+</div></footer>
+
+<button id="bar" aria-label="Revisar mi pedido"><span id="bc"></span><span id="bt"></span></button>
+<div id="ov"></div>
+<aside id="drawer" aria-label="Mi pedido" aria-hidden="true">
+<div class="dh"><h2>Mi pedido</h2><button id="close" aria-label="Cerrar">&times;</button></div>
+<div class="dl" id="dl"></div>
+<div class="df">
+<div class="tot"><span>Total</span><span id="tot">S/ 0.00</span></div>
+<input id="cn" placeholder="Tu nombre (opcional)" autocomplete="name">
+<textarea id="cx" rows="2" placeholder="Notas: colores, entrega, distrito…"></textarea>
+<button class="btn sel" id="send">Enviar pedido por WhatsApp</button>
+<details><summary>Mis pedidos anteriores</summary><div id="hist"></div></details>
+</div>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+let WA=CFG.WHATSAPP;const sb=supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY),$=s=>document.querySelector(s),S=n=>"S/ "+n.toFixed(2);
+const C={all:"Todo",ar:"Aretes",mi:"Aretes pegados (mini)",im:"Imanes y pines",ac:"Accesorios",so:"Souvenirs"};
+let P=[];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cart=load("yb_cart",{}),cat="all";
+const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+const links=()=>document.querySelectorAll("[data-q]").forEach(a=>{a.href=wa(a.dataset.q);a.target="_blank";a.rel="noopener"});
+const get=id=>P.find(p=>p[0]===id);
+function pic(p){return p[5]?'<img src="'+p[5]+'" alt="'+p[1]+'" loading="lazy">':'<div class="m m'+p[6]+'" role="img" aria-label="Diseño de '+p[1]+'"></div>'}
+function ctl(id){const q=cart[id]||0;return q?'<div class="step"><button data-a="-" data-id="'+id+'" aria-label="Quitar uno">−</button><span>'+q+'</span><button data-a="+" data-id="'+id+'" aria-label="Agregar uno">+</button></div>':'<button class="add" data-a="+" data-id="'+id+'">Agregar</button>'}
+function grid(){$("#grid").innerHTML=P.filter(p=>cat=="all"||p[2]==cat).map(p=>'<article class="card"><div class="pic">'+pic(p)+'</div><div class="info"><h3>'+p[1]+'</h3><small>'+p[4]+'</small><div class="buy"><span class="price">'+S(p[3])+'</span><span id="c-'+p[0]+'">'+ctl(p[0])+'</span></div></div></article>').join("");window.observe&&window.observe()}
+function chips(){$("#chips").innerHTML=Object.keys(C).map(k=>'<button class="chip" data-cat="'+k+'" aria-pressed="'+(k==cat)+'">'+C[k]+'</button>').join("")}
+function totals(){let n=0,t=0;for(const id in cart){const p=get(id);if(p){n+=cart[id];t+=cart[id]*p[3]}}return[n,t]}
+function paint(){
+const[n,t]=totals();$("#cnt").textContent=n;$("#tot").textContent=S(t);
+$("#bar").classList.toggle("on",n>0);$("#bc").textContent="Ver mi pedido ("+n+")";$("#bt").textContent=S(t);
+const ids=Object.keys(cart).filter(i=>get(i));
+$("#dl").innerHTML=ids.length?ids.map(i=>{const p=get(i);return'<div class="row"><b>'+p[1]+'</b><span>'+S(p[3]*cart[i])+'</span><span class="step"><button data-a="-" data-id="'+i+'" aria-label="Quitar uno">−</button><span>'+cart[i]+'</span><button data-a="+" data-id="'+i+'" aria-label="Agregar uno">+</button></span><button class="rm" data-a="x" data-id="'+i+'">Quitar</button></div>'}).join(""):'<p class="empty">Tu pedido está vacío. Elige tus piezas y aparecerán aquí.</p>';
+$("#send").disabled=!ids.length;
+const h=load("yb_orders",[]);$("#hist").innerHTML=h.length?h.slice(0,8).map(o=>'<div class="ord"><span>'+o.code+" — "+S(o.total)+'</span><button data-a="r" data-id="'+o.code+'">Repetir</button></div>').join(""):"<p>Aún no hay pedidos guardados en este dispositivo.</p>";
+}
+function setQ(id,d){const q=Math.max(0,(cart[id]||0)+d);if(q)cart[id]=q;else delete cart[id];store("yb_cart",cart);const c=$("#c-"+id);if(c)c.innerHTML=ctl(id);paint()}
+document.addEventListener("click",e=>{
+const c=e.target.closest("[data-cat]");if(c){cat=c.dataset.cat;chips();grid();return}
+const b=e.target.closest("[data-a]");if(!b)return;const id=b.dataset.id,a=b.dataset.a;
+if(a=="+")setQ(id,1);else if(a=="-")setQ(id,-1);else if(a=="x"){setQ(id,-(cart[id]||0))}
+else if(a=="r"){const o=load("yb_orders",[]).find(o=>o.code==id);if(o){o.items.forEach(i=>{cart[i.id]=(cart[i.id]||0)+i.q});store("yb_cart",cart);grid();paint()}}
+});
+const open=v=>{document.body.classList.toggle("open",v);$("#drawer").setAttribute("aria-hidden",!v)};
+$("#open").onclick=$("#bar").onclick=()=>open(true);$("#close").onclick=$("#ov").onclick=()=>open(false);
+document.addEventListener("keydown",e=>{if(e.key=="Escape")open(false)});
+$("#send").onclick=async()=>{
+const items=Object.keys(cart).map(i=>[get(i),cart[i]]).filter(x=>x[0]&&x[1]>0);if(!items.length)return;
+const btn=$("#send");btn.disabled=true;btn.textContent="Registrando pedido…";
+const name=$("#cn").value.trim(),note=$("#cx").value.trim();
+let code="YB-"+Date.now().toString(36).toUpperCase(),total=items.reduce((s,x)=>s+x[0][3]*x[1],0);
+try{const{data,error}=await sb.rpc("create_order",{p_name:name,p_note:note,p_items:items.map(x=>({id:x[0][0],q:x[1]}))});if(error)throw error;code=data.code;total=+data.total}catch(e){console.warn(e)}
+const o=load("yb_orders",[]);o.unshift({code,date:new Date().toISOString(),total,items:items.map(x=>({id:x[0][0],n:x[0][1],q:x[1],pr:x[0][3]}))});store("yb_orders",o.slice(0,50));
+const msg="Hola Yoorbelle, quiero hacer este pedido ("+code+"):\n\n"+items.map(x=>"• "+x[1]+" × "+x[0][1]+" — "+S(x[0][3]*x[1])).join("\n")+"\n\n*Total: "+S(total)+"*"+(name?"\nNombre: "+name:"")+(note?"\nNotas: "+note:"")+"\n\n¿Me confirman disponibilidad y envío?";
+cart={};store("yb_cart",cart);$("#cx").value="";location.href=wa(msg);
+};
+(async()=>{
+try{
+const[a,b,c]=await Promise.all([sb.from("categories").select("*").order("sort"),sb.from("products").select("*").eq("active",true).order("sort"),sb.from("settings").select("*").eq("key","whatsapp").maybeSingle()]);
+if(a.error||b.error)throw a.error||b.error;
+Object.keys(C).forEach(k=>{if(k!="all")delete C[k]});a.data.forEach(r=>C[r.slug]=r.label);
+P=b.data.map(r=>[r.id,r.name,r.category,+r.price,r.detail||"",r.image_url,r.motif]);
+if(c.data)WA=c.data.value;
+}catch(e){console.warn(e);$("#grid").innerHTML='<p class="empty">No pudimos cargar los productos. Escríbenos por WhatsApp.</p>';}
+links();chips();grid();paint();
+})();
+</script>
+<script>
+/* efectos: header, reveal, parallax suave, marquee */
+(()=>{
+const hd=document.getElementById("hd");
+const mq=document.getElementById("mq");
+const t=["Pintado a mano","Madera, acrílico y barniz","Cultura afro costera","Compra peruano","Pedido directo por WhatsApp","Aretes · Imanes · Pines · Souvenirs"].map(x=>"<span>"+x+"</span>").join("");
+mq.innerHTML=t+t;
+const flt=[...document.querySelectorAll(".float")];
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let tick=false;
+function onS(){const y=scrollY;hd.classList.toggle("solid",y>40);
+if(!reduce&&y<900)flt.forEach(f=>f.style.transform="translate3d(0,"+(y*(+f.dataset.s)*-3).toFixed(1)+"px,0)");tick=false}
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onS)}},{passive:true});onS();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+window.observe=()=>document.querySelectorAll(".rv:not(.in),.card:not(.in)").forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains("card")?(i%4)*70:0)+"ms";io.observe(el)});
+observe();
+})();
+</script>
+</body>
+</html>
