@@ -227,11 +227,11 @@ if(b.dataset.cx&&confirm("¿Eliminar esta oferta guardada?")){const{error}=await
 function vis(){const q=$("#q").value.toLowerCase(),c=$("#fc").value,f=$("#fs").value;
 return prods.filter(p=>p.name.toLowerCase().includes(q)&&(!c||p.category==c)&&(!f||(f=="desc"&&pct(p)>0)||(f=="agot"&&p.soldout)||(f=="oculto"&&!p.active)||(f=="sinfoto"&&!p.image_url)))}
 function rProd(){const v=vis();
-$("#plist").innerHTML=v.map(p=>`<div class="row ${p.active?"":"off"} ${sel.has(p.id)?"sel":""}"><input type="checkbox" class="sl" data-id="${p.id}" ${sel.has(p.id)?"checked":""} style="width:auto"><div class="th">${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:""}</div><div class="nm"><b>${esc(p.name)}</b> ${p.soldout?'<span class="badge n">Agotado</span>':""}<small>${esc(label(p.category))} · ${priceHtml(p)}</small></div><label>S/ <input class="pr" type="number" step="0.1" min="0" value="${p.price}" data-id="${p.id}"></label><label><input type="checkbox" class="ac" data-id="${p.id}" ${p.active?"checked":""}> Visible</label><button data-e="${p.id}">Editar</button></div>`).join("")||"<p>No hay productos con ese filtro.</p>";
+$("#plist").innerHTML=v.map(p=>EM?rowEdit(p):`<div class="row ${p.active?"":"off"} ${sel.has(p.id)?"sel":""}"><input type="checkbox" class="sl" data-id="${p.id}" ${sel.has(p.id)?"checked":""} style="width:auto"><div class="th">${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:""}</div><div class="nm"><b>${esc(p.name)}</b> ${p.soldout?'<span class="badge n">Agotado</span>':""}<small>${esc(label(p.category))} · ${priceHtml(p)}</small></div><label>S/ <input class="pr" type="number" step="0.1" min="0" value="${p.price}" data-id="${p.id}"></label><label><input type="checkbox" class="ac" data-id="${p.id}" ${p.active?"checked":""}> Visible</label><button data-e="${p.id}">Editar</button></div>`).join("")||"<p>No hay productos con ese filtro.</p>";
 $("#selc").textContent=sel.size+" seleccionados"}
 ["q","fc","fs"].forEach(i=>$("#"+i).oninput=rProd);
 $("#selall").onchange=e=>{vis().forEach(p=>e.target.checked?sel.add(p.id):sel.delete(p.id));rProd()};
-$("#plist").onchange=async e=>{const t=e.target,id=t.dataset.id;if(!id)return;
+$("#plist").onchange=async e=>{const t=e.target,id=t.dataset.id;if(!id||t.dataset.f)return;
 if(t.classList.contains("sl")){t.checked?sel.add(id):sel.delete(id);rProd();return}
 const row=t.classList.contains("pr")?{price:+t.value}:{active:t.checked};
 const{error}=await sb.from("products").update(row).eq("id",id);if(error)return msg(error.message,1);msg("Guardado");Object.assign(prods.find(p=>p.id==id),row);rProd();rPromo()};
@@ -242,6 +242,9 @@ if(a=="up"||a=="down"){const k=+$("#bpct").value;if(!(k>0&&k<=90))return msg("Es
 if(!confirm((a=="up"?"Subir ":"Bajar ")+"el precio de lista de "+ids.length+" productos un "+k+"%?"))return;
 for(const id of ids){const p=prods.find(x=>x.id==id),n=Math.max(0.5,Math.round(p.price*f*2)/2);const{error}=await sb.from("products").update({price:n}).eq("id",id);if(error)return msg(error.message,1)}
 msg("Precios actualizados");return loadAll()}
+if(a=="setprice"){const v=$("#bprice").value;if(v===""||+v<0)return msg("Escribe el precio",1);if(!confirm("¿Poner S/ "+(+v).toFixed(2)+" a "+ids.length+" productos?"))return;const{error}=await sb.from("products").update({price:+v}).in("id",ids);if(error)return msg(error.message,1);msg("Precio actualizado");return loadAll()}
+if(a=="setdisc"){const v=+$("#bdisc").value;if(!(v>0&&v<=90))return msg("Descuento entre 1 y 90 %",1);const{error}=await sb.from("products").update({discount_pct:v,discount_ends:null}).in("id",ids);if(error)return msg(error.message,1);msg("Descuento aplicado (sin fecha de fin; ponle fecha en Promociones)");return loadAll()}
+if(a=="nodisc"||a=="nodetail"||a=="nocost"){if(!confirm("¿Aplicar a "+ids.length+" productos?"))return;const row={nodisc:{discount_pct:0,discount_ends:null},nodetail:{detail:""},nocost:{cost:null}}[a];const{error}=await sb.from("products").update(row).in("id",ids);if(error)return msg(error.message,1);msg("Listo");return loadAll()}
 const row={soldout:{soldout:true},avail:{soldout:false},hide:{active:false},show:{active:true}}[a];
 const{error}=await sb.from("products").update(row).in("id",ids);if(error)return msg(error.message,1);msg("Listo");loadAll()};
 const f=$("#pf");
@@ -323,3 +326,26 @@ $("#clist").onchange=async e=>{if(!e.target.dataset.s)return;const{error}=await 
 $("#clist").onclick=async e=>{const s=e.target.dataset.x;if(!s||!confirm("¿Eliminar la categoría? Solo se puede si no tiene productos."))return;const{error}=await sb.from("categories").delete().eq("slug",s);if(error)return msg("No se pudo: la categoría aún tiene productos.",1);loadAll()};
 $("#cadd").onclick=async()=>{const slug=$("#cs").value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-"),lb=$("#cl").value.trim();if(!slug||!lb)return msg("Completa clave y nombre",1);const{error}=await sb.from("categories").insert({slug,label:lb,sort:+$("#co").value||99});if(error)return msg(error.message,1);$("#cs").value=$("#cl").value="";loadAll()};
 boot();
+
+/* ---------- MODO EDICIÓN EN GRUPO ---------- */
+let EM=false,ED={};
+const nE=()=>Object.keys(ED).length;
+function rowEdit(p){const o=ED[p.id]||{};p={...p,...o};return`<div class="row ${sel.has(p.id)?"sel":""}" style="flex-wrap:wrap;align-items:flex-end"><input type="checkbox" class="sl" data-id="${p.id}" ${sel.has(p.id)?"checked":""} style="width:auto"><div class="th">${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:""}</div>
+<label style="flex:2;min-width:160px">Nombre<input data-f="name" data-id="${p.id}" value="${esc(p.name)}"></label>
+<label style="min-width:120px">Categoría<select data-f="category" data-id="${p.id}">${cats.map(c=>`<option value="${esc(c.slug)}" ${c.slug==p.category?"selected":""}>${esc(c.label)}</option>`).join("")}</select></label>
+<label style="width:90px">Precio S/<input data-f="price" data-id="${p.id}" type="number" step="0.1" min="0" value="${p.price}"></label>
+<label style="flex:1;min-width:130px">Detalle<input data-f="detail" data-id="${p.id}" value="${esc(p.detail||"")}"></label>
+<label style="width:80px">Desc. %<input data-f="discount_pct" data-id="${p.id}" type="number" min="0" max="90" value="${+p.discount_pct||""}"></label>
+<label style="width:90px">Costo S/<input data-f="cost" data-id="${p.id}" type="number" step="0.1" min="0" value="${p.cost??""}"></label></div>`}
+function eBar(){$("#ebar").hidden=!EM;$("#emode").textContent=EM?"✏️ Salir de edición":"✏️ Editar todo";$("#esave").textContent="Guardar cambios"+(nE()?" ("+nE()+")":"");$("#ecnt").textContent=nE()?nE()+" producto(s) con cambios sin guardar":"Modo edición: cambia lo que quieras en cualquier fila"}
+$("#emode").onclick=()=>{if(EM&&nE()&&!confirm("Tienes cambios sin guardar. ¿Salir y descartarlos?"))return;EM=!EM;ED={};eBar();rProd()};
+$("#ecancel").onclick=()=>{ED={};EM=false;eBar();rProd()};
+$("#plist").addEventListener("input",e=>{const t=e.target,f=t.dataset.f,id=t.dataset.id;if(!EM||!f)return;
+const p=prods.find(x=>x.id==id);let v=t.value;if(f=="price")v=+v;else if(f=="discount_pct")v=+v||0;else if(f=="cost")v=v===""?null:+v;
+const same=(p[f]??(f=="detail"?"":null))==v||(f=="discount_pct"&&(+p.discount_pct||0)==v);
+ED[id]=ED[id]||{};if(same)delete ED[id][f];else ED[id][f]=v;if(!Object.keys(ED[id]).length)delete ED[id];eBar()});
+$("#esave").onclick=async()=>{if(!nE())return msg("No hay cambios",1);
+for(const [id,r] of Object.entries(ED)){if("name" in r&&!String(r.name).trim())return msg("Un nombre quedó vacío",1);if("price" in r&&!(r.price>=0))return msg("Un precio no es válido",1);if("discount_pct" in r&&(r.discount_pct<0||r.discount_pct>90))return msg("Descuento entre 0 y 90 %",1)}
+$("#esave").disabled=true;let ok=0;
+for(const [id,r] of Object.entries(ED)){const row={...r};if("discount_pct" in row&&!row.discount_pct)row.discount_ends=null;if("name" in row)row.name=row.name.trim();const{error}=await sb.from("products").update(row).eq("id",id);if(error){msg(error.message,1);break}ok++}
+$("#esave").disabled=false;ED={};msg(ok+" producto(s) guardados");EM=true;await loadAll();eBar()};

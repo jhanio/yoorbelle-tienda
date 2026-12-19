@@ -76,13 +76,15 @@ dialog label{display:block;font-weight:600;margin-top:10px}.g2{display:grid;grid
 
 <!-- PRODUCTOS -->
 <div id="t-prod" hidden>
-<div class="bar"><input id="q" placeholder="Buscar producto…"><select id="fc"></select><select id="fs"><option value="">Todos</option><option value="desc">Con descuento</option><option value="agot">Agotados</option><option value="oculto">Ocultos</option><option value="sinfoto">Sin foto</option></select><button class="p" id="new">+ Nuevo producto</button><button class="ok" id="multi">📷 Subir varias fotos</button><input id="multif" type="file" accept="image/*" multiple hidden></div>
+<div class="bar"><input id="q" placeholder="Buscar producto…"><select id="fc"></select><select id="fs"><option value="">Todos</option><option value="desc">Con descuento</option><option value="agot">Agotados</option><option value="oculto">Ocultos</option><option value="sinfoto">Sin foto</option></select><button class="p" id="new">+ Nuevo producto</button><button id="emode">✏️ Editar todo</button><button class="ok" id="multi">📷 Subir varias fotos</button><input id="multif" type="file" accept="image/*" multiple hidden></div>
 <p class="hint" id="mprog" hidden></p>
 <div class="row" id="bulk" style="background:#fff8e8">
 <label><input type="checkbox" id="selall"> Seleccionar visibles</label><b id="selc">0 seleccionados</b>
 <span class="inl">Precio <input id="bpct" type="number" step="1" value="10" style="width:70px">% <button class="sm" data-bulk="up">Subir</button><button class="sm" data-bulk="down">Bajar</button></span>
 <button class="sm" data-bulk="soldout">Agotado</button><button class="sm" data-bulk="avail">Disponible</button><button class="sm" data-bulk="hide">Ocultar</button><button class="sm" data-bulk="show">Mostrar</button><button class="sm del" data-bulk="del">Eliminar</button>
+<span class="inl" style="flex-basis:100%"><b>Aplicar a seleccionados:</b> Precio S/ <input id="bprice" type="number" step="0.1" min="0" style="width:80px"><button class="sm" data-bulk="setprice">Fijar</button> Descuento <input id="bdisc" type="number" min="1" max="90" style="width:64px">%<button class="sm" data-bulk="setdisc">Aplicar</button><button class="sm" data-bulk="nodisc">Quitar descuento</button><button class="sm" data-bulk="nodetail">Borrar detalle</button><button class="sm" data-bulk="nocost">Borrar costo</button></span>
 </div>
+<div class="row" id="ebar" hidden style="background:#e8f5e9;position:sticky;top:0;z-index:5"><b id="ecnt">Modo edición: cambia lo que quieras en cualquier fila</b><button class="ok" id="esave">Guardar cambios</button><button id="ecancel">Cancelar</button></div>
 <div id="plist"></div>
 </div>
 
